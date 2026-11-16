@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lina's FAST Math Practice</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FAST Math"><meta name="theme-color" content="#1f3566">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee7;--bg:#f4f6fa;--card:#fff;--blue:#2457c5;--blue2:#1b3f91;--soft:#e8efff;--green:#1f8a4c;--gsoft:#e3f5ea;--amber:#b7791f;--asoft:#fdf2dc;--red:#c53b3b;--rsoft:#fbe6e6;--c1:#2457c5;--c2:#7a3fb8;--c3:#0f8a83;--zoom:1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+.loading{padding:80px;text-align:center;color:var(--muted)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hdr h1{font-size:18px;margin:0;font-weight:600}
+.store{font-size:12px;color:var(--muted)}.store.ok{color:var(--green)}
+main{max-width:1060px;margin:0 auto;padding:24px}
+main.narrow{max-width:820px}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:600}
+.primary:hover:not(:disabled){background:var(--blue2)}
+.secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:10px 18px;font-weight:600}
+.ghost{background:transparent;border:0;color:var(--muted);padding:8px 10px;border-radius:8px}
+.ghost:hover{background:#eef1f6}
+.link{background:none;border:0;color:var(--blue);text-decoration:underline;padding:6px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+.chip{display:inline-block;background:var(--soft);color:var(--blue2);border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:600}
+.chip.ghost{background:#eef0f4;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.dot.c1{background:var(--c1)}.dot.c2{background:var(--c2)}.dot.c3{background:var(--c3)}
+/* home */
+.hero{background:linear-gradient(120deg,#1b3f91,#2457c5 60%,#3a74e0);color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:20px}
+.hero h2{font-size:28px;line-height:1.25;margin:6px 0 10px}.hero p{max-width:640px;opacity:.92;margin:0}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.cards{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h3{margin:8px 0 6px;font-size:17px}.card p{color:var(--muted);margin:0 0 14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px;color:#fff}
+.tag.c1{background:var(--c1)}.tag.c2{background:var(--c2)}.tag.c3{background:var(--c3)}
+.statrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.stat{min-width:110px;cursor:pointer}.sn{font-size:24px;font-weight:700}.sn.g{color:var(--green)}.sn.r{color:var(--red)}.sl{font-size:12px;color:var(--muted)}
+.statrow .secondary{margin-left:auto}
+.settings{margin-top:18px;font-size:13.5px;color:var(--muted)}.settings select{font-family:inherit;font-size:14px;padding:2px 6px}
+.resume{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--asoft);border:1px solid #f1d39a;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+/* test shell */
+.tshell{min-height:100vh;display:flex;flex-direction:column;background:#eef1f6}
+.tbar{display:flex;align-items:center;justify-content:space-between;background:#1f3566;color:#fff;padding:8px 16px;gap:10px;position:sticky;top:0;z-index:6}
+.tbar button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:6px 11px;font-size:13px;margin-left:6px}
+.tbar button.on{background:#f4b740;color:#1d2433;border-color:#f4b740}
+.qnav{font-weight:600}.flag{background:#f4b740;color:#1d2433;border-radius:6px;padding:2px 8px;font-size:12px;margin-left:8px}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;background:rgba(0,0,0,.2);padding:5px 12px;border-radius:8px}.timer.warn{background:#b7791f}.timer.over{background:#c53b3b}
+.sumdrop{position:absolute;top:50px;left:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:10px;display:grid;grid-template-columns:repeat(6,auto);gap:6px;z-index:7;max-width:420px}
+.sumdrop button{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px}.sumdrop button.cur{background:var(--soft);border-color:var(--blue)}
+.tbody{flex:1;display:flex;gap:14px;padding:22px;max-width:1000px;width:100%;margin:0 auto;align-items:flex-start}
+.qnum{background:#1f3566;color:#fff;font-weight:700;min-width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.qcard{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;font-size:calc(17px * var(--zoom));min-height:300px}
+.qcard.practice{margin:12px 0}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0}
+.tfoot button{padding:10px 22px;border-radius:10px;font-weight:600}.tfoot button[data-act=back]{background:#fff;border:1.5px solid var(--line)}
+.prog{flex:1;height:8px;background:#e6e9ef;border-radius:99px;overflow:hidden;max-width:520px}.prog div{height:100%;background:var(--blue)}
+.pause{position:fixed;inset:0;background:rgba(20,30,60,.92);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;z-index:20}
+/* items */
+.stem{margin-bottom:16px}.stem .sub{font-size:.85em;color:var(--muted)}.stem .big{font-size:1.35em;display:inline-block;margin-top:10px}
+.figwrap{margin:6px 0 18px;overflow-x:auto}.fig{display:block;height:auto}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.1;font-size:.95em}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.qbox{display:inline-block;min-width:26px;padding:0 6px;border:1.6px dashed #8792a8;border-radius:4px;text-align:center;color:#8792a8;font-weight:600;line-height:1.3}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1em;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:#9db4e6;background:#f7f9ff}
+.opt.sel{border-color:var(--blue);background:var(--soft)}
+.bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #7b869b;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#4a5468}
+.opt.sel .bub{background:var(--blue);border-color:var(--blue);color:#fff}
+.chk{flex:none;width:26px;height:26px;border-radius:6px;border:2px solid #7b869b;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.opt.sel .chk{background:var(--blue);border-color:var(--blue)}
+.opt.key{border-color:var(--green);background:var(--gsoft)}.opt.wrong{border-color:var(--red);background:var(--rsoft)}
+.eqrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eqin{font-family:inherit;font-size:1.1em;border:2px solid #9aa6bd;border-radius:10px;padding:9px 12px;width:200px}
+.eqin:focus,.fracin input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #d4e0fb}
+.pre,.unit{font-weight:600}.unit{color:var(--muted)}
+.fracin{display:flex;align-items:center;gap:10px}.fracin input{font-family:inherit;font-size:1.05em;border:2px solid #9aa6bd;border-radius:8px;padding:6px;width:66px;text-align:center}
+.fracin .fw{width:66px;height:52px}.fstack{display:flex;flex-direction:column;align-items:center;gap:5px}.fbar{width:76px;height:2.5px;background:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.keypad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;margin-top:14px}
+.kp{height:42px;border-radius:8px;border:1px solid var(--line);background:#f5f7fb;font-size:16px;font-weight:600}.kp:hover{background:#e9eef8}.kpw{grid-column:span 3;font-size:13px}
+.dd{font-family:inherit;font-size:.95em;padding:5px 8px;border:2px solid #9aa6bd;border-radius:8px;margin:0 4px;background:#fff}
+.dd.ddok{border-color:var(--green);background:var(--gsoft)}.dd.ddbad{border-color:var(--red);background:var(--rsoft)}
+.mtab{border-collapse:collapse}.mtab th{font-size:.85em;padding:6px 14px;color:var(--muted)}.mtab td{border-top:1px solid var(--line);padding:8px 14px;text-align:center}.mtab td.mrow{text-align:left;font-weight:500}
+.mcell{width:34px;height:34px;border-radius:7px;border:2px solid #7b869b;background:#fff;font-weight:700;color:#fff}.mcell.sel{background:var(--blue);border-color:var(--blue)}
+.mcell.key{box-shadow:0 0 0 3px var(--green)}.mcell.wrong{background:var(--red);border-color:var(--red)}
+.part{margin-bottom:14px}.plabel{font-weight:600;margin-bottom:6px;font-size:.95em}
+.stemleaf,.dtable{border-collapse:collapse;font-size:.95em}.stemleaf caption,.dtable caption{font-weight:600;margin-bottom:6px;text-align:left}
+.stemleaf th,.stemleaf td,.dtable th,.dtable td{border:1px solid #b9c2d3;padding:6px 14px}.stemleaf td.st{text-align:center;font-weight:600;background:#f3f5f9}.stemleaf td.key{font-size:.8em;color:var(--muted);border:0;padding-top:8px}
+.dtable th{background:#f3f5f9}
+/* review grid */
+.revgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:18px 0}
+.rv{height:46px;border-radius:10px;border:1.5px solid var(--blue);background:var(--soft);font-weight:600;position:relative}
+.rv.blank{background:#fff;border-color:var(--red);color:var(--red)}.rv.marked span{position:absolute;top:2px;right:5px;color:#c27b00;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(20,30,60,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.mbox{background:#fff;border-radius:16px;padding:24px;max-width:460px;width:100%}.mbox.wide{max-width:780px}
+.mh{display:flex;justify-content:space-between;align-items:center}.mh h3{margin:0}
+.refgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px}.refgrid h4{margin:12px 0 4px;color:var(--blue2)}
+/* results */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 14px;color:var(--muted);font-weight:500;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.scorehead{display:grid;grid-template-columns:180px 1fr 210px;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.bigscore .pct{font-size:44px;font-weight:700;color:var(--blue);line-height:1.1}.bigscore.center{text-align:center;margin:10px 0 20px}
+.cb{display:grid;grid-template-columns:1fr 160px 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.cbt{height:10px;background:#e8ebf1;border-radius:99px;overflow:hidden}.cbt.sm{width:180px}.cbf{height:100%}.cbf.c1{background:var(--c1)}.cbf.c2{background:var(--c2)}.cbf.c3{background:var(--c3)}.cbf.bad{background:var(--red)}
+.cbn{font-weight:600;text-align:right}
+.band{background:var(--bg);border-radius:12px;padding:12px}.lvl{font-size:22px;font-weight:700}
+.takeaways{padding-left:20px}.takeaways li{margin:8px 0}
+.btab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px;margin-bottom:18px}
+.btab th{text-align:left;background:#f3f5f9;padding:9px 12px;font-weight:600;font-size:13px}.btab td{border-top:1px solid var(--line);padding:9px 12px;vertical-align:top}
+.mk{display:inline-block;font-size:12.5px;border-radius:6px;padding:1px 7px;margin:2px 2px 2px 0;font-weight:600}.mk.y{background:var(--gsoft);color:var(--green)}.mk.n{background:var(--rsoft);color:var(--red)}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
+.st.strong{background:var(--gsoft);color:var(--green)}.st.dev,.st.one-miss{background:var(--asoft);color:var(--amber)}.st.prio{background:var(--rsoft);color:var(--red)}.st.none,.st.one-hit{background:#eef0f4;color:var(--muted)}
+.timeline{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.tb{flex:1;border-radius:3px 3px 0 0;position:relative;min-width:8px}.tb.y{background:#8fd1a8}.tb.n{background:#ec9a9a}.tb span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:9px;color:var(--muted)}
+.ritem{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:16px 18px;margin-bottom:14px}.ritem.n{border-left-color:var(--red)}
+.ritem .item{font-size:15px}.rhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.res{margin-left:auto;font-weight:700;font-size:13px}.res.y{color:var(--green)}.res.n{color:var(--red)}
+.ans{background:var(--bg);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}.ex{margin-top:6px;color:#33405a}
+.copyta{width:100%;height:220px;font-family:monospace;font-size:12px;margin-top:10px}
+/* practice */
+.pbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dots{margin-left:auto;display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;display:inline-block}.dots i.y{background:var(--green)}.dots i.n{background:var(--red)}
+.fb{border-radius:12px;padding:14px 18px;margin:8px 0}.fb.y{background:var(--gsoft);border:1px solid #9fd9b5}.fb.n{background:var(--rsoft);border:1px solid #f0b4b4}
+.fbh{font-weight:700;font-size:17px;margin-bottom:4px}.tip{margin-top:8px}
+.card select{font-family:inherit;font-size:14px;padding:6px 8px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
+/* progress */
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+.tile{background:#fff;border:1px solid var(--line);border-top:5px solid #cdd3de;border-radius:10px;padding:10px 12px;font-size:13px}
+.tile.strong{border-top-color:var(--green)}.tile.dev,.tile.one-miss{border-top-color:#e2a43b}.tile.prio{border-top-color:var(--red)}
+.tc{font-weight:700}.tn{color:var(--muted);font-size:12px;min-height:34px}.tx{font-size:12px;font-weight:600;margin-top:4px}.nt{font-weight:500;font-size:10.5px;color:var(--muted);background:#eef0f4;border-radius:4px;padding:0 5px}
+.trend{width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:12px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}.scorehead{grid-template-columns:1fr}.revgrid{grid-template-columns:repeat(6,1fr)}.tbar .tr button{padding:5px 7px;font-size:12px}.tbody{padding:12px}.qnum{display:none}.qcard{padding:18px}.refgrid{grid-template-columns:1fr}.cb{grid-template-columns:1fr 100px 40px}.hdr .store{display:none}}
+
+.item button:disabled,.item input:disabled,.item select:disabled{opacity:1;cursor:default;color:var(--ink)}
+</style></head>
+<body><div id="app"></div>
+<script>
+/* ===== Lina FAST Math: item generators (Grade 4 B.E.S.T.) ===== */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const C=n=>Number(n).toLocaleString('en-US');
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const M=(w,n,d)=>{if(!n)return `${w}`;return w?`${w}&thinsp;${F(n,d)}`:F(n,d);};
+const MV=(v,d)=>{const t=Math.round(v*d);const w=Math.floor(t/d),n=t-w*d;return M(w,n,d);}; // html of value with denominator d
+const MT=(v,d)=>{const t=Math.round(v*d);const w=Math.floor(t/d),n=t-w*d;if(!n)return `${w}`;return w?`${w} ${n}/${d}`:`${n}/${d}`;}; // text
+const D2=h=>(h/100).toFixed(2); // hundredths int -> "x.yz"
+const D1=t=>(t/10).toFixed(1);
+const money=c=>'$'+(c/100).toFixed(2);
+const BOX='<span class="qbox">?</span>';
+
+const CATS={1:'Whole Numbers & Algebraic Thinking',2:'Fractions & Decimals',3:'Geometry, Measurement & Data'};
+const CATSHORT={1:'Whole numbers',2:'Fractions & decimals',3:'Geometry, measurement & data'};
+const BM={
+ 'NSO.1.1':{c:1,ch:1,n:'Value of a digit (each place is 10x the next)'},
+ 'NSO.1.2':{c:1,ch:1,n:'Read and write numbers (standard, expanded, word form)'},
+ 'NSO.1.3':{c:1,ch:1,n:'Compare and order multi-digit numbers'},
+ 'NSO.1.4':{c:1,ch:1,n:'Round whole numbers'},
+ 'NSO.2.1':{c:1,ch:0,n:'Multiplication and division facts to 12'},
+ 'NSO.2.2':{c:1,ch:2,n:'Multiply up to 3 digits by 2 digits'},
+ 'NSO.2.3':{c:1,ch:3,n:'Multiply 2-digit by 2-digit (standard algorithm)'},
+ 'NSO.2.4':{c:1,ch:4,n:'Divide up to 4 digits by 1 digit, with remainders'},
+ 'NSO.2.5':{c:1,ch:3,n:'Estimate; multiply by multiples of 10 and 100'},
+ 'AR.1.1':{c:1,ch:4,n:'Word problems: multiply/divide, interpret remainders'},
+ 'AR.2.1':{c:1,ch:2,n:'Is the equation true or false? (meaning of =)'},
+ 'AR.2.2':{c:1,ch:4,n:'Find the unknown in a multiply/divide equation'},
+ 'AR.3.1':{c:1,ch:5,n:'Factor pairs; prime and composite'},
+ 'AR.3.2':{c:1,ch:5,n:'Number patterns that follow a rule'},
+ 'NSO.1.5':{c:2,ch:9,n:'Compare and plot decimals'},
+ 'NSO.2.6':{c:2,ch:9,n:'0.1 / 0.01 more or less'},
+ 'NSO.2.7':{c:2,ch:9,n:'Add and subtract decimals'},
+ 'FR.1.1':{c:2,ch:9,n:'Tenths as hundredths'},
+ 'FR.1.2':{c:2,ch:9,n:'Fractions and decimals (10 and 100)'},
+ 'FR.1.3':{c:2,ch:6,n:'Equivalent fractions'},
+ 'FR.1.4':{c:2,ch:6,n:'Compare and order fractions'},
+ 'FR.2.1':{c:2,ch:7,n:'Decompose fractions into sums'},
+ 'FR.2.2':{c:2,ch:7,n:'Add and subtract fractions (like denominators)'},
+ 'FR.2.3':{c:2,ch:9,n:'Add tenths and hundredths'},
+ 'FR.2.4':{c:2,ch:8,n:'Multiply a fraction by a whole number'},
+ 'AR.1.2':{c:2,ch:7,n:'Fraction add/subtract word problems'},
+ 'AR.1.3':{c:2,ch:8,n:'Fraction x whole number word problems'},
+ 'M.2.2':{c:2,ch:9,n:'Money word problems'},
+ 'GR.1.1':{c:3,ch:12,n:'Classify angles'},
+ 'GR.1.2':{c:3,ch:12,n:'Measure angles with a protractor'},
+ 'GR.1.3':{c:3,ch:12,n:'Find unknown angle measures'},
+ 'GR.2.1':{c:3,ch:11,n:'Perimeter and area of rectangles'},
+ 'GR.2.2':{c:3,ch:11,n:'Same perimeter, different area'},
+ 'M.1.1':{c:3,ch:10,n:'Measure with a ruler (to 1/8 inch)'},
+ 'M.1.2':{c:3,ch:10,n:'Convert units of measure'},
+ 'M.2.1':{c:3,ch:10,n:'Elapsed time and distance problems'},
+ 'DP.1.1':{c:3,ch:13,n:'Read line plots and data displays'},
+ 'DP.1.2':{c:3,ch:13,n:'Mode, median, range'},
+ 'DP.1.3':{c:3,ch:13,n:'Data word problems'},
+};
+
+/* Misconception tags: coach label + kid tip */
+const TAGS={
+ 'pv-digit-vs-value':['Confused the digit with its value','The digit is the same, but its VALUE depends on its place.'],
+ 'pv-times-count':['Counted places wrong (10x vs 100x)','Each step left is x10. Two steps left is x100.'],
+ 'pv-direction':['Reversed which value is bigger','The digit farther LEFT has the bigger value.'],
+ 'pv-zero-placeholder':['Lost a zero placeholder','A zero holds a place. Read the number place by place.'],
+ 'pv-missing-term':['Left out a place in expanded form','Every nonzero digit needs its own part.'],
+ 'compare-digit-order':['Compared digits in the wrong order','Compare from the LEFT, place by place, until the digits differ.'],
+ 'compare-digit-count':['Ignored how many digits','A number with more digits is bigger. Count digits first.'],
+ 'order-direction':['Ordered greatest to least instead','Least to greatest means smallest first.'],
+ 'round-direction':['Rounded the wrong way','Look at the digit to the right: 5 or more rounds up.'],
+ 'round-wrong-place':['Rounded to the wrong place','Underline the place you are rounding to first.'],
+ 'round-chain':['Rounded in steps (chain rounding)','Look only at the ONE digit to the right of the rounding place.'],
+ 'fact-neighbor':['Fact off by one group','Check the fact: count up from a fact you know.'],
+ 'regroup':['Forgot to regroup (carry)','Add the carried digit after you multiply.'],
+ 'partial-product-place':['Partial product missing its zero','When you multiply by the tens digit, write a 0 first.'],
+ 'like-places':['Multiplied only tens x tens and ones x ones','Every digit multiplies every digit: 4 partial products.'],
+ 'zeros-count':['Wrong number of zeros','Count the zeros in both factors, and watch for facts like 5 x 8 = 40.'],
+ 'estimate-truncate':['Rounded down instead of to the nearest','Round to the NEAREST before you estimate.'],
+ 'quotient-zero':['Left a zero out of the quotient','If you can\'t divide, write 0 in the quotient and bring down.'],
+ 'remainder-interpret':['Used the remainder the wrong way','Ask: do the extra ones need one more group?'],
+ 'answered-different-question':['Answered a nearby question','Underline the question word before you answer.'],
+ 'two-step-stopped':['Stopped after step 1','Reread the question: is there a second step?'],
+ 'equal-sign-meaning':['Read = as "the answer is"','The equal sign means BOTH sides have the same value.'],
+ 'equation-check':['Did not compute both sides','Work out each side, then compare.'],
+ 'inverse-operation':['Used the wrong inverse operation','Undo multiplication with division (and the reverse).'],
+ 'operation-choice':['Chose the wrong operation','Draw a quick picture: joining, separating, groups?'],
+ 'factor-multiple':['Confused factors with multiples','Factors are smaller (they divide in). Multiples are bigger.'],
+ 'factor-check':['Missed or added a factor','Test each one: does it divide evenly?'],
+ 'odd-is-prime':['Thought an odd number must be prime','Odd numbers can be composite: 51 = 3 x 17.'],
+ 'one-prime':['Thought 1 is prime','1 has only one factor, so it is neither.'],
+ 'even-not-prime':['Thought 2 is composite','2 has exactly two factors: 1 and 2. It is prime.'],
+ 'prime-check':['Called a prime number composite','Check: does anything besides 1 and itself divide it?'],
+ 'prime-definition':['Mixed up the prime/composite definition','Prime = exactly two factors. Composite = more than two.'],
+ 'term-count':['Counted terms wrong','Number the terms: 1st, 2nd, 3rd ... as you write them.'],
+ 'rule-misread':['Used the wrong rule','Reread the rule and use every step of it.'],
+ 'pattern-parity':['Missed an odd/even clue','Check whether the pattern stays even or odd.'],
+ 'pattern-multiple':['Assumed multiples are in the pattern','Start at the first number and keep adding. Check, don\'t guess.'],
+ 'longer-decimal-bigger':['Thought more digits means a bigger decimal','Line up the decimal points. 0.48 < 0.5 (think 48 vs 50).'],
+ 'decimal-place':['Put the digit in the wrong decimal place','Tenths is 1 place after the point, hundredths is 2.'],
+ 'equal-not-greater':['Picked an equal value as greater','Equal is not greater. 0.50 = 0.5.'],
+ 'numberline-direction':['Counted from the wrong end','Start counting at the LEFT end.'],
+ 'numberline-count':['Counted tick marks wrong','Count the jumps, not the tick marks.'],
+ 'tenth-hundredth':['Mixed up 0.1 and 0.01','0.1 changes the tenths digit; 0.01 changes the hundredths.'],
+ 'more-less':['Went the wrong direction','More means add, less means subtract.'],
+ 'decimal-align':['Lined up digits instead of decimal points','Line up the decimal points. Add a 0 if needed.'],
+ 'subtract-smaller-from-larger':['Subtracted the smaller digit from the larger','Regroup when the top digit is smaller.'],
+ 'equiv-copy':['Copied the numerator','Multiply top AND bottom by the same number.'],
+ 'decimal-notation':['Wrote the fraction digits as a decimal','7/10 is seven tenths: 0.7.'],
+ 'add-to-both':['Added the same number to top and bottom','Equivalent fractions: MULTIPLY top and bottom by the same number.'],
+ 'multiply-one-part':['Multiplied only one part of the fraction','Whatever you do to the top, do to the bottom.'],
+ 'flip':['Flipped the fraction','Keep the numerator on top.'],
+ 'numerator-only':['Compared only numerators (or denominators)','Compare the whole fraction: use 1/2 or common denominators.'],
+ 'fraction-compare':['Compared fractions incorrectly','Make the denominators the same, then compare.'],
+ 'equivalence-missed':['Missed that fractions were equal','Simplify or scale to check if they are equal.'],
+ 'add-denominators':['Added the denominators','Denominators tell the SIZE of the pieces. Keep it the same.'],
+ 'decompose-sum':['Parts do not add up to the whole','Add the numerators to check the total.'],
+ 'whole-as-numerator':['Treated a whole as one piece','1 whole = 4/4 (or 6/6), not 1/4.'],
+ 'fraction-borrow':['Subtracted fraction parts the wrong way','Regroup 1 whole into pieces before you subtract.'],
+ 'no-equivalence':['Did not convert tenths to hundredths','Change 3/10 to 30/100 first.'],
+ 'multiply-denominator':['Multiplied the denominator too','Only the numerator counts the pieces: 3 x 2/5 = 6/5.'],
+ 'angle-ray-length':['Judged the angle by its ray length','Angle size is the OPENING, not the length of the sides.'],
+ 'angle-boundary':['Mixed up angle types near 90 or 180','Right = 90 exactly. Obtuse is between 90 and 180.'],
+ 'reflex-confusion':['Did not recognize a reflex angle','Reflex angles are more than 180.'],
+ 'protractor-scale':['Read the wrong protractor scale','Start at the 0 on the ray, then read that same scale.'],
+ 'protractor-start':['Read the end number without subtracting the start','If the ray is not on 0, subtract the start number.'],
+ 'wrong-total':['Used the wrong total (90 vs 180)','A right angle is 90. A straight line is 180.'],
+ 'perimeter-area':['Mixed up perimeter and area','Perimeter = around (add). Area = covering (multiply).'],
+ 'half-perimeter':['Forgot both widths are in the perimeter','Perimeter has 2 lengths AND 2 widths.'],
+ 'ruler-start':['Measured from the wrong start','If it doesn\'t start at 0, subtract the start.'],
+ 'ruler-ticks':['Read the ruler ticks wrong','Count how many pieces each inch is cut into.'],
+ 'conversion-base10':['Used 10 for a non-10 unit','1 foot = 12 inches, 1 hour = 60 minutes. Check the reference sheet.'],
+ 'conversion-factor':['Used the wrong conversion number','Check the reference sheet: 1 kg = 1,000 g.'],
+ 'conversion-direction':['Converted the wrong direction','Big unit to small unit means MORE of them: multiply.'],
+ 'time-base-100':['Treated time like base 10','60 minutes make an hour, not 100.'],
+ 'greater-vs-equal':['Included values equal to the cutoff','"Greater than" does not include equal.'],
+ 'plot-count-x':['Counted columns instead of X marks','Each X is one data value. Count every X.'],
+ 'stat-confusion':['Mixed up mode, median and range','Mode = most often, median = middle, range = biggest - smallest.'],
+ 'range-max':['Gave the largest value as the range','Range = largest minus smallest.'],
+ 'stemleaf-read':['Misread the stem-and-leaf plot','Stem = tens, leaf = ones. 4 | 7 means 47.'],
+ 'area-compare':['Did not compare all the areas','Find each area, then compare.'],
+ 'select-all-incomplete':['Did not select every correct answer','"Select ALL" means check every choice.'],
+ 'computation':['Computation error','Slow down and check each step.'],
+ 'concept':['Concept error','Review the idea, then try a similar one.'],
+};
+
+/* ----- helpers ----- */
+function mcItem(stem,correct,distractors,ex,fig){
+ const seen=new Set([String(correct)]);const options=[{h:String(correct),ok:true}];
+ for(const [h,tag] of distractors){const k=String(h);if(seen.has(k))continue;seen.add(k);options.push({h:k,ok:false,tag});if(options.length===4)break;}
+ return {type:'mc',stem,fig,options:shuf(options),ex};
+}
+function numTraps(ans,list){const k=x=>typeof x==='number'?Math.round(x*1e6):x;const out=[];const seen=new Set([k(ans)]);for(const [v,t] of list){if(v==null||(typeof v==='number'&&!isFinite(v))||seen.has(k(v)))continue;seen.add(k(v));out.push([v,t]);}return out;}
+function numDistract(ans,list,fmt=C){return numTraps(ans,list).filter(([v])=>v>0).map(([v,t])=>[fmt(v),t]);}
+const PLACE=['ones','tens','hundreds','thousands','ten thousands','hundred thousands'];
+const ONES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function w99(n){if(n<20)return ONES[n];return TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');}
+function w999(n){const h=Math.floor(n/100),r=n%100;return [h?ONES[h]+' hundred':'',r?w99(r):''].filter(Boolean).join(' ');}
+function words(n){const t=Math.floor(n/1000),r=n%1000;if(!t)return w999(r);return w999(t)+' thousand'+(r?', '+w999(r):'');}
+function expanded(n){const s=String(n);const p=[];for(let i=0;i<s.length;i++){const d=+s[i];if(d)p.push(C(d*10**(s.length-1-i)));}return p.join(' + ');}
+function equivFrac(a,b,c,d){return a*d===b*c;}
+function digitwiseSub(a,b){const A=String(a),B=String(b).padStart(A.length,'0');let o='';for(let i=0;i<A.length;i++)o+=Math.abs(+A[i]-+B[i]);return +o;}
+
+/* ----- SVG figures ----- */
+const SV=(w,h,inner,cls='')=>`<svg class="fig ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" style="max-width:100%" xmlns="http://www.w3.org/2000/svg" font-family="Poppins,sans-serif">${inner}</svg>`;
+const pt=(cx,cy,r,deg)=>[cx+r*Math.cos(deg*Math.PI/180),cy-r*Math.sin(deg*Math.PI/180)];
+function angleSVG(deg,{r1=110,r2=110,rot=0,label=null}={}){
+ const cx=deg>180?170:(rot>0?170:110),cy=deg>180?130:170;const W=340,H=deg>180?260:220;
+ const a=pt(cx,cy,r1,rot),b=pt(cx,cy,r2,rot+deg);
+ let arc='';
+ if(deg===90){const p1=pt(cx,cy,18,rot),p2=pt(cx,cy,18,rot+90),p3=[p1[0]+p2[0]-cx,p1[1]+p2[1]-cy];arc=`<path d="M${p1[0]},${p1[1]} L${p3[0]},${p3[1]} L${p2[0]},${p2[1]}" fill="none" stroke="#2457c5" stroke-width="2"/>`;}
+ else{const s=pt(cx,cy,28,rot),e=pt(cx,cy,28,rot+deg);arc=`<path d="M${s[0]},${s[1]} A28,28 0 ${deg>180?1:0} 0 ${e[0]},${e[1]}" fill="none" stroke="#2457c5" stroke-width="2"/>`;}
+ const lp=pt(cx,cy,48,rot+deg/2);
+ return SV(W,H,`<line x1="${cx}" y1="${cy}" x2="${a[0]}" y2="${a[1]}" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${b[0]}" y2="${b[1]}" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>${arc}<circle cx="${cx}" cy="${cy}" r="4" fill="#1d2433"/>${label?`<text x="${lp[0]}" y="${lp[1]+5}" text-anchor="middle" font-size="15" fill="#2457c5" font-weight="600">${label}</text>`:''}`);
+}
+function protractorSVG(r1deg,r2deg,minor){
+ const cx=210,cy=200,R0=170;let g='';
+ g+=`<path d="M${cx-R0},${cy} A${R0},${R0} 0 0 1 ${cx+R0},${cy} Z" fill="#fdf6d8" stroke="#8a7a3a" stroke-width="1.5"/>`;
+ for(let d=0;d<=180;d+=minor){const L=d%10===0?16:(d%5===0?10:6);const p=pt(cx,cy,R0,d),q=pt(cx,cy,R0-L,d);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#5b4e1f" stroke-width="${d%10===0?1.4:0.8}"/>`;
+  if(d%10===0){if(d===0||d===180){const x=d===0?cx+R0-16:cx-R0+16;g+=`<text x="${x}" y="${cy+15}" text-anchor="middle" font-size="11" fill="#1d2433">${d}</text><text x="${x+(d===0?-26:26)}" y="${cy+15}" text-anchor="middle" font-size="10" fill="#9a3b2f">${180-d}</text>`;continue;}const o=pt(cx,cy,R0-28,d),i=pt(cx,cy,R0-52,d);g+=`<text x="${o[0]}" y="${o[1]+4}" text-anchor="middle" font-size="11" fill="#1d2433">${d}</text><text x="${i[0]}" y="${i[1]+4}" text-anchor="middle" font-size="10" fill="#9a3b2f">${180-d}</text>`;}}
+ g+=`<path d="M${cx-18},${cy} A18,18 0 0 1 ${cx+18},${cy}" fill="none" stroke="#5b4e1f"/><line x1="${cx-R0-10}" y1="${cy}" x2="${cx+R0+10}" y2="${cy}" stroke="#8a7a3a" stroke-width="1"/>`;
+ const a=pt(cx,cy,R0+18,r1deg),b=pt(cx,cy,R0+18,r2deg);
+ g+=`<line x1="${cx}" y1="${cy}" x2="${a[0]}" y2="${a[1]}" stroke="#2457c5" stroke-width="3"/><line x1="${cx}" y1="${cy}" x2="${b[0]}" y2="${b[1]}" stroke="#2457c5" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="#2457c5"/>`;
+ return SV(420,225,g);
+}
+function rectSVG(top,side,unit,note=true){
+ const g=`<rect x="70" y="30" width="240" height="130" fill="#e8efff" stroke="#2457c5" stroke-width="2.5"/><text x="190" y="22" text-anchor="middle" font-size="16" font-weight="600">${top}</text><text x="322" y="100" font-size="16" font-weight="600">${side}</text>${note?`<text x="190" y="185" text-anchor="middle" font-size="11" fill="#5b6475">Not drawn to scale</text>`:''}`;
+ return SV(400,195,g);
+}
+function numberLineSVG(min,max,ticks,points,labelEvery,fmt){
+ const x0=40,x1=560,y=70;let g=`<line x1="${x0-15}" y1="${y}" x2="${x1+15}" y2="${y}" stroke="#1d2433" stroke-width="2"/>`;
+ for(let i=0;i<=ticks;i++){const x=x0+(x1-x0)*i/ticks;g+=`<line x1="${x}" y1="${y-9}" x2="${x}" y2="${y+9}" stroke="#1d2433" stroke-width="1.6"/>`;if(labelEvery&&i%labelEvery===0)g+=`<text x="${x}" y="${y+30}" text-anchor="middle" font-size="14">${fmt(min+(max-min)*i/ticks)}</text>`;}
+ for(const [lab,v] of points){const x=x0+(x1-x0)*(v-min)/(max-min);g+=`<circle cx="${x}" cy="${y}" r="6" fill="#2457c5"/><text x="${x}" y="${y-18}" text-anchor="middle" font-size="15" font-weight="700" fill="#2457c5">${lab}</text>`;}
+ return SV(600,110,g);
+}
+function rulerSVG(start,len,den){
+ const ppi=86,x0=30,y=90,inches=6;let g=`<rect x="${x0-14}" y="${y}" width="${inches*ppi+28}" height="62" fill="#fbf3dc" stroke="#9a8a52" rx="4"/>`;
+ for(let i=0;i<=inches*8;i++){const x=x0+i*ppi/8;let L=0;if(i%8===0)L=30;else if(i%4===0)L=22;else if(i%2===0)L=15;else L=9;
+  const step=8/den;if(i%step!==0)continue;g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+L}" stroke="#3a3216" stroke-width="${i%8===0?1.6:1}"/>`;if(i%8===0)g+=`<text x="${x}" y="${y+48}" text-anchor="middle" font-size="14">${i/8}</text>`;}
+ const xs=x0+start*ppi,xe=x0+(start+len)*ppi;
+ g+=`<rect x="${xs+10}" y="${y-38}" width="${xe-xs-28}" height="22" fill="#f4b740" stroke="#a5741a"/><polygon points="${xe-18},${y-38} ${xe},${y-27} ${xe-18},${y-16}" fill="#f6dcae" stroke="#a5741a"/><rect x="${xs}" y="${y-38}" width="10" height="22" fill="#e58aa0" stroke="#a5741a"/>`;
+ g+=`<line x1="${xs}" y1="${y-14}" x2="${xs}" y2="${y}" stroke="#a5741a" stroke-dasharray="3 2"/><line x1="${xe}" y1="${y-14}" x2="${xe}" y2="${y}" stroke="#a5741a" stroke-dasharray="3 2"/><text x="${x0+inches*ppi/2}" y="${y+76}" text-anchor="middle" font-size="12" fill="#5b6475">inches</text>`;
+ return SV(inches*ppi+60,180,g);
+}
+function svgFracLabel(x,y,v,den){const t=Math.round(v*den),w=Math.floor(t/den),n=t-w*den;if(!n)return `<text x="${x}" y="${y+8}" text-anchor="middle" font-size="14">${w}</text>`;const fx=w?x+6:x;return `${w?`<text x="${x-6}" y="${y+8}" text-anchor="middle" font-size="13">${w}</text>`:''}<text x="${fx}" y="${y}" text-anchor="middle" font-size="10.5">${n}</text><line x1="${fx-5}" x2="${fx+5}" y1="${y+3}" y2="${y+3}" stroke="#1d2433" stroke-width="1"/><text x="${fx}" y="${y+14}" text-anchor="middle" font-size="10.5">${den}</text>`;}
+function linePlotSVG(lo,den,steps,counts,title){
+ const x0=50,x1=560,y=200;let g=`<text x="${(x0+x1)/2}" y="22" text-anchor="middle" font-size="15" font-weight="600">${title}</text><line x1="${x0-15}" y1="${y}" x2="${x1+15}" y2="${y}" stroke="#1d2433" stroke-width="2"/>`;
+ for(let i=0;i<=steps;i++){const x=x0+(x1-x0)*i/steps;g+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="#1d2433" stroke-width="1.5"/>${svgFracLabel(x,y+24,lo+i/den,den)}`;
+  for(let k=0;k<(counts[i]||0);k++)g+=`<text x="${x}" y="${y-14-k*24}" text-anchor="middle" font-size="22" font-weight="700" fill="#2457c5">×</text>`;}
+ return SV(600,250,g);
+}
+
+/* ----- generator registry ----- */
+const G=[];
+function gen(id,bm,fmt,make){G.push({id,bm,cat:BM[bm].c,fmt,make});}
+
+/* ===== Category 1 ===== */
+gen('pv-times','NSO.1.1','eq',L=>{
+ const d=R(2,9);const [p1,p2]=L===3?pick([[4,2],[5,3],[3,1]]):(L===1?[3,2]:pick([[4,3],[2,1],[5,4]]));
+ const dg=[];for(let p=5;p>=0;p--){if(p===p1||p===p2)dg.push(d);else{let x;do{x=R(0,9);}while(x===d||(p===5&&x===0));dg.push(x);}}
+ const n=+dg.join(''),ratio=10**(p1-p2);
+ return {type:'eq',stem:`In the number <b>${C(n)}</b>, the value of the ${d} in the <b>${PLACE[p1]}</b> place is how many times the value of the ${d} in the <b>${PLACE[p2]}</b> place?`,ans:ratio,traps:numTraps(ratio,[[1,'pv-digit-vs-value'],[ratio*10,'pv-times-count'],[ratio/10,'pv-times-count']]),ex:`${C(d*10**p1)} is ${ratio} times ${C(d*10**p2)}. Each place to the left is 10 times bigger${ratio===100?', so two places is 10 × 10 = 100':''}.`};
+});
+gen('pv-value-mc','NSO.1.1','mc',L=>{
+ const d=R(2,9),diff=L===3?2:1,pa=R(diff,4),pb=pa-diff;
+ const mk=p=>{const s=[];for(let q=4;q>=0;q--){if(q===p)s.push(d);else{let x;do{x=R(0,9);}while(x===d||(q===4&&x===0));s.push(x);}}return +s.join('');};
+ const A=mk(pa),B=mk(pb),ratio=10**diff;
+ const stem=`Look at the ${d} in <b>${C(A)}</b> and the ${d} in <b>${C(B)}</b>. Which statement is true?`;
+ return mcItem(stem,`The ${d} in ${C(A)} has ${ratio} times the value of the ${d} in ${C(B)}.`,[
+  [`The ${d} in ${C(B)} has ${ratio} times the value of the ${d} in ${C(A)}.`,'pv-direction'],
+  [`The ${d} in ${C(A)} has ${ratio===10?100:10} times the value of the ${d} in ${C(B)}.`,'pv-times-count'],
+  [`The ${d} has the same value in both numbers.`,'pv-digit-vs-value']],
+  `In ${C(A)} the ${d} is worth ${C(d*10**pa)}. In ${C(B)} it is worth ${C(d*10**pb)}. ${C(d*10**pa)} = ${ratio} × ${C(d*10**pb)}.`);
+});
+function zeroNumber(len,zc){let s;do{s=[R(1,9)];for(let i=1;i<len;i++)s.push(R(1,9));const used=new Set();while(used.size<zc){const k=R(1,len-2);used.add(k);}used.forEach(k=>s[k]=0);}while(false);return s;}
+function zeroVariants(s){const out=new Set();const n=+s.join('');s.forEach((x,i)=>{if(x!==0)return;for(let j=1;j<s.length;j++){if(j===i||s[j]===0)continue;if(Math.abs(j-i)>2)continue;const t=s.slice();[t[i],t[j]]=[t[j],t[i]];const v=+t.join('');if(v!==n&&String(v).length===s.length)out.add(v);}});return [...out];}
+gen('expanded','NSO.1.2','mc',L=>{
+ const len=L===1?5:6,s=zeroNumber(len,L===3?2:1),n=+s.join('');
+ const vars=shuf(zeroVariants(s));
+ const terms=expanded(n).split(' + ');const drop=terms.slice();drop.splice(R(0,drop.length-1),1);
+ const dist=vars.slice(0,2).map(v=>[expanded(v),'pv-zero-placeholder']);dist.push([drop.join(' + '),'pv-missing-term']);
+ const short=+s.filter((x,i)=>!(x===0&&i===s.indexOf(0))).join('');dist.push([expanded(short),'pv-zero-placeholder']);
+ return mcItem(`Which shows <b>${C(n)}</b> in expanded form?`,expanded(n),dist,`Write each nonzero digit times its place value: ${expanded(n)}. The 0 means there is nothing in that place.`);
+});
+gen('word-std','NSO.1.2','dd',L=>{
+ const len=L===1?5:6,s=zeroNumber(len,L===3?2:1),n=+s.join('');
+ const vars=shuf(zeroVariants(s)).slice(0,2);while(vars.length<2){const v=n+10**R(0,2)*R(1,3);if(!vars.includes(v))vars.push(v);}
+ const opts=shuf([n,...vars]);
+ return {type:'dd',stem:`<i>${words(n)}</i><br>written in standard form is [[0]].`,blanks:[{opts:opts.map(C),ok:opts.indexOf(n),tags:opts.map(v=>v===n?null:'pv-zero-placeholder')}],ex:`Break it into thousands and ones: ${words(n)} = ${C(n)}.`};
+});
+gen('compare-ms','NSO.1.3','ms',L=>{
+ const len=L===1?5:6,nT=R(2,3),opts=[];
+ for(let k=0;k<4;k++){
+  let x,y;
+  if(L===3&&k===3){x=R(90,99)*1000+R(100,999);y=R(100,104)*1000+R(100,999);}
+  else{const s=String(R(10**(len-1),10**len-1)).split('').map(Number);const p=R(1,len-2),q=R(p+1,len-1);const t=s.slice();
+   do{t[p]=R(0,9);}while(t[p]===s[p]);t[q]=t[p]>s[p]?Math.max(0,s[q]-R(1,5)):Math.min(9,s[q]+R(1,5));x=+s.join('');y=+t.join('');}
+  if(Math.random()<.5)[x,y]=[y,x];
+  const truth=k<nT;const sym=(x>y)===truth?'&gt;':'&lt;';
+  opts.push({h:`${C(x)} ${sym} ${C(y)}`,ok:truth,tag:L===3&&k===3?'compare-digit-count':'compare-digit-order'});
+ }
+ return {type:'ms',stem:'Select <b>all</b> the comparisons that are true.',options:shuf(opts),missTag:'compare-digit-order',ex:'Compare place by place from the left. The first place where the digits differ decides which number is greater.'};
+});
+gen('order-mc','NSO.1.3','mc',L=>{
+ let nums;
+ if(L===1){const b=R(20,89)*1000;const set=new Set();while(set.size<4)set.add(b+R(100,999));nums=[...set];}
+ else{const lead=R(2,8);let dg;do{dg=[R(1,9),R(1,9),R(1,9)];}while(new Set(dg).size<3);const perms=shuf([[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]).slice(0,L===3?3:4);
+  nums=perms.map(p=>lead*10000+R(1,9)*0+dg[p[0]]*100+dg[p[1]]*10+dg[p[2]]+lead*1000);if(L===3)nums.push(R(9,9)*1000+R(100,999));}
+ const asc=nums.slice().sort((a,b)=>a-b);const fmt=a=>a.map(C).join(', ');
+ const lex=nums.slice().sort((a,b)=>String(a)<String(b)?-1:1);const sw=asc.slice();[sw[1],sw[2]]=[sw[2],sw[1]];const byOnes=nums.slice().sort((a,b)=>a%10-b%10||a-b);
+ return mcItem('Which list shows the numbers in order from <b>least to greatest</b>?',fmt(asc),[[fmt(asc.slice().reverse()),'order-direction'],[fmt(lex),'compare-digit-count'],[fmt(sw),'compare-digit-order'],[fmt(byOnes),'compare-digit-order']],`Compare from the left place. Least to greatest: ${fmt(asc)}.`);
+});
+gen('round-eq','NSO.1.4','eq',L=>{
+ let p,n;
+ if(L===1){p=100;n=R(10,99)*100+(Math.random()<.5?R(50,99):R(1,49));}
+ else if(L===2){p=1000;n=R(10,99)*1000+(Math.random()<.5?R(500,999):R(1,499));}
+ else{if(Math.random()<.5){p=1000;n=(R(1,8)*10+9)*1000+R(500,999);}else{p=10000;n=(R(1,8)*10+9)*10000+R(5000,9999);}}
+ const ans=Math.round(n/p)*p,other=ans>n?Math.floor(n/p)*p:Math.ceil(n/p)*p;
+ return {type:'eq',stem:`Round <b>${C(n)}</b> to the nearest <b>${C(p)}</b>.`,ans,traps:numTraps(ans,[[other,'round-direction'],[Math.round(n/(p/10))*(p/10),'round-wrong-place'],[Math.round(n/(p*10))*(p*10),'round-wrong-place']]),ex:`Look at the digit to the right of the ${PLACE[Math.log10(p)]} place. It is ${String(n)[String(n).length-Math.log10(p)]}, so round ${ans>n?'up':'down'} to ${C(ans)}.`};
+});
+gen('round-ms','NSO.1.4','ms',L=>{
+ const u=L===3?10000:1000,T=R(3,9)*u;
+ const pool=[[-.5,true],[.499,true],[.05,true],[-.049,true],[.5,false,'round-direction'],[-.501,false,'round-direction'],[-.55,false,'round-chain'],[.62,false,'round-direction']];
+ const tr=shuf(pool.filter(x=>x[1])).slice(0,R(2,3)),fa=shuf(pool.filter(x=>!x[1]&&(L>1||x[2]!=='round-chain'))).slice(0,5-tr.length);
+ const opts=shuf([...tr,...fa]).map(([f,ok,tag])=>({h:C(T+Math.round(f*u)),ok,tag}));
+ return {type:'ms',stem:`Select <b>all</b> the numbers that round to <b>${C(T)}</b> when rounded to the nearest ${C(u)}.`,options:opts,missTag:'round-direction',ex:`Numbers from ${C(T-u/2)} up to ${C(T+u/2-1)} round to ${C(T)}. Look only at the digit right after the ${PLACE[Math.log10(u)]} place.`};
+});
+const RESID=[[6,12],[7,12],[8,12],[9,12],[4,9],[6,9],[7,9]];
+gen('facts','NSO.2.1','eq',L=>{
+ let a,b;if(L===1){a=R(3,9);b=R(3,9);}else{[a,b]=Math.random()<.6?pick(RESID):[R(3,12),R(11,12)];if(Math.random()<.5)[a,b]=[b,a];}
+ if(L===3){const p=a*b;return {type:'eq',stem:`<b>${p} ÷ ${a} = </b>${BOX}`,ans:b,traps:numTraps(b,[[b+1,'fact-neighbor'],[b-1,'fact-neighbor']]),ex:`${a} × ${b} = ${p}, so ${p} ÷ ${a} = ${b}.`};}
+ return {type:'eq',stem:`<b>${a} × ${b} = </b>${BOX}`,ans:a*b,traps:numTraps(a*b,[[a*(b+1),'fact-neighbor'],[a*(b-1),'fact-neighbor'],[(a+1)*b,'fact-neighbor'],[(a-1)*b,'fact-neighbor']]),ex:`${a} × ${b} = ${a*b}. Strategy: ${a} × ${b-1} = ${a*(b-1)}, plus one more ${a} is ${a*b}.`};
+});
+function noCarry1(a,m){const ds=String(a).split('').map(Number);let o='';ds.forEach((d,i)=>{const p=d*m;o+=i===0?String(p):String(p%10);});return +o;}
+gen('mult-eq','NSO.2.2','eq',L=>{
+ let a,b;if(L===1){a=R(124,899);b=R(4,9);}else if(L===2){a=R(13,89);b=R(13,89);}else{a=R(112,689);b=R(13,58);}
+ if(L>1&&(a%10===0||b%10===0))return null;
+ const ans=a*b,tr=[];if(b<10)tr.push([noCarry1(a,b),'regroup']);else{const o=b%10,t=Math.floor(b/10);tr.push([a*o+a*t,'partial-product-place']);tr.push([a*o+a*t*100,'partial-product-place']);}
+ const ctx=L===2&&Math.random()<.5?`A bookstore has <b>${a}</b> shelves. Each shelf holds <b>${b}</b> books. How many books can the store hold?`:`Multiply.<br><b>${C(a)} × ${b} = </b>${BOX}`;
+ return {type:'eq',stem:ctx,ans,traps:numTraps(ans,tr),ex:b<10?`${C(a)} × ${b} = ${C(ans)}. Multiply each place and add the regrouped digits.`:`Partial products: ${C(a)} × ${b%10} = ${C(a*(b%10))} and ${C(a)} × ${Math.floor(b/10)*10} = ${C(a*Math.floor(b/10)*10)}. Add: ${C(ans)}.`};
+});
+gen('mult2x2-mc','NSO.2.3','mc',L=>{
+ const a=R(L===1?12:23,L===1?39:98),b=R(L===1?12:23,L===1?39:98);if(a%10===0||b%10===0)return null;
+ const ans=a*b,o=b%10,t=Math.floor(b/10),ta=Math.floor(a/10),oa=a%10;
+ const ctx=pick([[`A theater has <b>${a}</b> rows with <b>${b}</b> seats in each row. How many seats are in the theater?`],[`Each box holds <b>${b}</b> crayons. How many crayons are in <b>${a}</b> boxes?`],[`What is <b>${a} × ${b}</b>?`]])[0];
+ return mcItem(ctx,C(ans),numDistract(ans,[[a*o+a*t,'partial-product-place'],[ta*t*100+oa*o,'like-places'],[ans+100,'regroup'],[ans-100,'regroup'],[ans+10,'regroup']]),`${a} × ${o} = ${a*o}; ${a} × ${t*10} = ${a*t*10}. ${a*o} + ${a*t*10} = ${C(ans)}.`);
+});
+gen('tens-mult','NSO.2.5','eq',L=>{
+ let a,b;if(L===1){a=R(2,9);b=R(2,9)*10;}else if(L===2){a=R(2,9)*10;b=R(2,9)*100;}else{const [x,y]=pick([[5,8],[4,5],[6,5],[5,2],[8,5],[5,4]]);a=x*10;b=y*100;}
+ const ans=a*b;return {type:'eq',stem:`<b>${C(a)} × ${C(b)} = </b>${BOX}`,ans,traps:numTraps(ans,[[ans/10,'zeros-count'],[ans*10,'zeros-count']]),ex:`Use the fact, then count zeros: ${String(a).replace(/0+$/,'')} × ${String(b).replace(/0+$/,'')} = ${(+String(a).replace(/0+$/,''))*(+String(b).replace(/0+$/,''))}, then attach the zeros: ${C(ans)}.`};
+});
+gen('estimate-mc','NSO.2.5','mc',L=>{
+ if(L===1){let a;do{a=R(112,988);}while(a%100<8||a%100>92||a%100===50);const m=R(3,9),ra=Math.round(a/100)*100,tr=(ra>a?Math.floor(a/100):Math.ceil(a/100))*100;
+  return mcItem(`Which is the <b>best estimate</b> of ${a} × ${m}?`,C(ra*m),[[C(tr*m),'estimate-truncate'],[C(ra*m*10),'zeros-count'],[C(ra*m/10),'zeros-count']],`Round ${a} to ${ra}. ${ra} × ${m} = ${C(ra*m)}.`);}
+ if(L===2){let a,b;do{a=R(21,89);b=R(21,89);}while(a%10===5||b%10===5||a%10===0||b%10===0);const ra=Math.round(a/10)*10,rb=Math.round(b/10)*10;
+  return mcItem(`Which is the <b>best estimate</b> of ${a} × ${b}?`,C(ra*rb),[[C(Math.floor(a/10)*10*Math.floor(b/10)*10),'estimate-truncate'],[C(ra*rb*10),'zeros-count'],[C(ra*rb/10),'zeros-count'],[C(Math.ceil(a/10)*10*Math.ceil(b/10)*10),'estimate-truncate']],`Round each factor to the nearest ten: ${ra} × ${rb} = ${C(ra*rb)}.`);}
+ let d,k;do{d=R(3,9);k=R(2,9);}while(d*k<10);const Cc=d*k*100;let Dd;do{Dd=Cc+R(-80,80);}while(Dd===Cc||Dd%d===0);
+ return mcItem(`Which is the <b>best estimate</b> of ${C(Dd)} ÷ ${d}?`,C(k*100),[[C(k*10),'zeros-count'],[C(k*1000),'zeros-count'],[C((k-1)*100),'estimate-truncate'],[C((k+1)*100),'estimate-truncate']],`${C(Dd)} is close to ${C(Cc)}, which divides easily: ${C(Cc)} ÷ ${d} = ${k*100}.`);
+});
+gen('div-qr','NSO.2.4','multi',L=>{
+ let d,q,r;
+ if(L===1){d=R(3,9);do{q=R(21,99);r=R(1,d-1);}while(q*d+r<100||q*d+r>999);}
+ else{d=R(3,9);do{q=L===2?R(1,9)*100+R(1,9):(Math.random()<.5?R(1,9)*100+R(1,9):R(10,99)*10);r=L===2?(Math.random()<.5?0:R(1,d-1)):R(1,d-1);}while(q*d+r<1000||q*d+r>9999);}
+ const D=q*d+r,qs=String(q),miss=+qs.replace(/0/g,'');
+ return {type:'multi',stem:`Divide.<br><b>${C(D)} ÷ ${d}</b><br><span class="sub">Enter the quotient and the remainder. If there is no remainder, enter 0.</span>`,parts:[
+  {type:'eq',label:'Quotient',ans:q,traps:numTraps(q,[[miss,'quotient-zero'],[q+1,'computation'],[q-1,'computation']])},
+  {type:'eq',label:'Remainder',ans:r,traps:[]}],ex:`${d} × ${C(q)} = ${C(q*d)}, and ${C(D)} − ${C(q*d)} = ${r}. So ${C(D)} ÷ ${d} = ${C(q)} R${r}.${qs.includes('0')?' Notice the 0 in the quotient.':''}`};
+});
+gen('remainder','AR.1.1','eq',L=>{
+ let N,K;do{K=R(L===1?3:4,9);N=L===1?R(20,99):R(100,400);}while(N%K===0);
+ const fl=Math.floor(N/K),ce=fl+1,r=N%K;
+ if(L===3){return {type:'multi',stem:`A bakery made <b>${N}</b> cookies. The baker puts <b>${K}</b> cookies in each box.`,parts:[
+  {type:'eq',label:'Part A: How many boxes can the baker fill completely?',ans:fl,traps:numTraps(fl,[[ce,'remainder-interpret'],[r,'answered-different-question']])},
+  {type:'eq',label:'Part B: How many cookies are left over?',ans:r,traps:numTraps(r,[[fl,'answered-different-question'],[K-r,'computation']])}],ex:`${N} ÷ ${K} = ${fl} R${r}. ${fl} full boxes, and ${r} cookies are left over.`};}
+ const t=pick(['need','full','left']);
+ const stems={need:`There are <b>${N}</b> students going on a field trip. Each van holds <b>${K}</b> students. What is the <b>fewest</b> number of vans needed so every student has a seat?`,
+  full:`A farmer has <b>${N}</b> eggs. She puts <b>${K}</b> eggs in each carton. How many cartons can she fill <b>completely</b>?`,
+  left:`Ms. Rivera shares <b>${N}</b> stickers equally among <b>${K}</b> students. Each student gets the same number. How many stickers are <b>left over</b>?`};
+ const ans=t==='need'?ce:t==='full'?fl:r;
+ const traps=t==='need'?[[fl,'remainder-interpret'],[r,'answered-different-question']]:t==='full'?[[ce,'remainder-interpret'],[r,'answered-different-question']]:[[fl,'answered-different-question'],[ce,'answered-different-question']];
+ const exs={need:`${N} ÷ ${K} = ${fl} R${r}. The ${r} extra students still need a van, so ${ce} vans.`,full:`${N} ÷ ${K} = ${fl} R${r}. Only ${fl} cartons are full.`,left:`${N} ÷ ${K} = ${fl} R${r}. The remainder, ${r}, is left over.`};
+ return {type:'eq',stem:stems[t],ans,traps:numTraps(ans,traps),ex:exs[t]};
+});
+gen('mult-word','AR.1.1','eq',L=>{
+ if(L===1){const k=R(3,8),b=R(24,96);return {type:'eq',stem:`Jada read <b>${k}</b> times as many pages as Ben. Ben read <b>${b}</b> pages. How many pages did Jada read?`,ans:k*b,traps:numTraps(k*b,[[k+b,'operation-choice'],[b-k,'operation-choice']]),ex:`"${k} times as many" means multiply: ${k} × ${b} = ${k*b}.`};}
+ if(L===2){const n=R(12,28),per=R(12,36);const tot=n*per,give=R(Math.floor(tot*.3),Math.floor(tot*.7));return {type:'eq',stem:`A school buys <b>${n}</b> boxes of markers. Each box has <b>${per}</b> markers. The teachers hand out <b>${give}</b> markers. How many markers are left?`,ans:tot-give,traps:numTraps(tot-give,[[tot,'two-step-stopped'],[n*per+give,'operation-choice']]),ex:`Step 1: ${n} × ${per} = ${tot}. Step 2: ${tot} − ${give} = ${tot-give}.`};}
+ const bin=R(4,9);let n,per;do{n=R(12,36);per=R(12,30);}while((n*per)%bin!==0);const tot=n*per;
+ return {type:'eq',stem:`A store has <b>${n}</b> boxes with <b>${per}</b> crayons in each box. The crayons are put into bags of <b>${bin}</b>. How many bags are filled?`,ans:tot/bin,traps:numTraps(tot/bin,[[tot,'two-step-stopped'],[n*bin,'operation-choice']]),ex:`${n} × ${per} = ${tot} crayons. ${tot} ÷ ${bin} = ${tot/bin} bags.`};
+});
+const PAIRS=[[2,12,3,8],[3,8,4,6],[4,9,6,6],[3,12,4,9],[2,18,4,9],[6,8,4,12],[5,12,6,10],[4,10,5,8],[3,10,5,6],[2,15,3,10],[8,9,6,12],[2,14,4,7],[3,16,6,8]];
+gen('tf-match','AR.2.1','match',L=>{
+ const T=()=>{if(Math.random()<.5){const [a,b,c,d]=pick(PAIRS);return {h:`${a} × ${b} = ${c} × ${d}`,ok:0,tag:'equation-check'};}const k=R(3,9),q=R(4,9),m=R(1,q-1);return {h:`${k*q} ÷ ${k} = ${m} + ${q-m}`,ok:0,tag:'equation-check'};};
+ const F1=()=>{const a=R(3,9),b=R(3,9);return {h:`${a} × ${b} = ${a*b} + ${R(2,9)}`,ok:1,tag:'equal-sign-meaning'};};
+ const F2=()=>{if(Math.random()<.5){const [a,b,c,d]=pick(PAIRS);return {h:`${a} × ${b} = ${c} × ${d+1}`,ok:1,tag:'equation-check'};}const k=R(3,9),q=R(4,9);return {h:`${k*q} ÷ ${k} = ${q+1}`,ok:1,tag:'equation-check'};};
+ let rows=[T(),T(),F1(),F2()];const hs=new Set(rows.map(r=>r.h));if(hs.size<4)return null;
+ rows=shuf(rows);return {type:'match',stem:'Is each equation <b>true</b> or <b>false</b>? Select one box in each row.',cols:['True','False'],rows,ex:'Find the value of each side. The equation is true only when both sides have the same value. "6 × 7 = 42 + 5" is false because 42 is not 47.'};
+});
+gen('unknown','AR.2.2','eq',L=>{
+ if(L===1){const a=R(3,9),x=R(4,12),c=a*x;return {type:'eq',stem:`What number makes the equation true?<br><b>${BOX} × ${a} = ${c}</b>`,ans:x,traps:numTraps(x,[[c-a,'inverse-operation'],[c*a,'inverse-operation'],[c+a,'inverse-operation']]),ex:`Think: what times ${a} is ${c}? ${c} ÷ ${a} = ${x}.`};}
+ if(L===2){if(Math.random()<.5){const k=R(3,9),q=R(4,12),c=k*q;return {type:'eq',stem:`What number makes the equation true?<br><b>${c} ÷ ${BOX} = ${q}</b>`,ans:k,traps:numTraps(k,[[c-q,'inverse-operation'],[c*q,'inverse-operation']]),ex:`${q} × ${k} = ${c}, so ${c} ÷ ${k} = ${q}.`};}
+  const a=R(3,9),q=R(4,12);return {type:'eq',stem:`What number makes the equation true?<br><b>${BOX} ÷ ${a} = ${q}</b>`,ans:a*q,traps:numTraps(a*q,[[a+q,'inverse-operation'],[q-a,'inverse-operation']]),ex:`Undo division with multiplication: ${q} × ${a} = ${a*q}.`};}
+ const k=R(3,8),j=R(6,15),m=k*j;return {type:'eq',stem:`Mia has <b>${k}</b> times as many stickers as Jo. Mia has <b>${m}</b> stickers. How many stickers does Jo have?`,ans:j,traps:numTraps(j,[[m*k,'inverse-operation'],[m-k,'operation-choice'],[m+k,'operation-choice']]),ex:`${k} × ${BOX} = ${m}. ${m} ÷ ${k} = ${j}.`};
+});
+gen('factors-ms','AR.3.1','ms',L=>{
+ const N=pick(L===1?[24,30,36,40,32]:L===2?[42,48,56,60,72]:[84,90,96,108,144]);
+ const fs=[];for(let i=2;i<N;i++)if(N%i===0)fs.push(i);const tr=shuf(fs).slice(0,3);
+ const nf=[];for(let i=3;i<N;i++)if(N%i!==0)nf.push(i);const f1=pick(nf.filter(x=>x<N/2));
+ const opts=shuf([...tr.map(v=>({h:String(v),ok:true})),{h:String(f1),ok:false,tag:'factor-check'},{h:String(N*2),ok:false,tag:'factor-multiple'},...(L>1?[{h:String(pick(nf.filter(x=>x!==f1&&x<N))),ok:false,tag:'factor-check'}]:[])]);
+ if(new Set(opts.map(o=>o.h)).size<opts.length)return null;
+ return {type:'ms',stem:`Select <b>all</b> the numbers that are factors of <b>${N}</b>.`,options:opts,missTag:'factor-check',ex:`Factor pairs of ${N}: ${fs.filter(f=>f<=N/f).map(f=>`${f} × ${N/f}`).join(', ')}, and 1 × ${N}. ${N*2} is a multiple, not a factor.`};
+});
+gen('prime-dd','AR.3.1','dd',L=>{
+ const pool=L===1?[[15,'c'],[21,'c'],[25,'c'],[13,'p'],[17,'p'],[19,'p'],[24,'c'],[31,'p']]:[[51,'c'],[57,'c'],[91,'c'],[87,'c'],[39,'c'],[1,'n'],[2,'p'],[97,'p'],[89,'p'],[53,'p'],[49,'c'],[71,'p']];
+ const [n,c]=pick(pool);const o1=['prime','composite','neither prime nor composite'],o2=['exactly two factors','more than two factors','only one factor'];
+ const ok=c==='p'?0:c==='c'?1:2;
+ const tag1=i=>i===ok?null:(c==='c'&&i===0?'odd-is-prime':c==='n'?'one-prime':n===2?'even-not-prime':'prime-check');
+ const facts=[];for(let i=1;i<=n;i++)if(n%i===0)facts.push(i);
+ return {type:'dd',stem:`The number <b>${n}</b> is [[0]] because it has [[1]].`,blanks:[{opts:o1,ok,tags:o1.map((_,i)=>tag1(i))},{opts:o2,ok,tags:o2.map((_,i)=>i===ok?null:'prime-definition')}],ex:`The factors of ${n} are ${facts.join(', ')}. ${c==='p'?'Exactly two factors, so it is prime.':c==='c'?'More than two factors, so it is composite.':'Only one factor, so it is neither.'}`};
+});
+gen('pattern','AR.3.2','eq',L=>{
+ if(L===1){const a=R(2,9),k=R(3,9),n=R(5,7);const seq=[];for(let i=0;i<n;i++)seq.push(a+i*k);return {type:'eq',stem:`A pattern starts at <b>${a}</b>. The rule is <b>add ${k}</b>. What is the <b>${n}th</b> number in the pattern?`,ans:seq[n-1],traps:numTraps(seq[n-1],[[seq[n-1]+k,'term-count'],[seq[n-1]-k,'term-count']]),ex:`${seq.join(', ')}. The ${n}th number is ${seq[n-1]}.`};}
+ if(L===2){const a=R(2,5),k=R(2,3),n=R(4,5);const seq=[];for(let i=0;i<n;i++)seq.push(a*k**i);return {type:'eq',stem:`A pattern starts at <b>${a}</b>. The rule is <b>multiply by ${k}</b>. What is the <b>${n}th</b> number in the pattern?`,ans:seq[n-1],traps:numTraps(seq[n-1],[[seq[n-1]*k,'term-count'],[seq[n-2],'term-count'],[a+(n-1)*k,'rule-misread']]),ex:`${seq.join(', ')}. The ${n}th number is ${seq[n-1]}.`};}
+ const a=R(3,6),seq=[a];for(let i=1;i<5;i++)seq.push(seq[i-1]*2-1);
+ return {type:'eq',stem:`A pattern starts at <b>${a}</b>. The rule is <b>multiply by 2, then subtract 1</b>. What is the <b>5th</b> number in the pattern?`,ans:seq[4],traps:numTraps(seq[4],[[a*16,'rule-misread'],[seq[3],'term-count'],[seq[4]*2-1,'term-count']]),ex:`${seq.join(', ')}. The 5th number is ${seq[4]}.`};
+});
+gen('pattern-ms','AR.3.2','ms',L=>{
+ let a,k;do{a=R(1,9);k=pick(L===1?[2,5,10]:[4,6,8,3,7]);}while(a%k===0);
+ const terms=[];for(let i=0;i<14;i++)terms.push(a+i*k);const tr=shuf(terms.slice(4)).slice(0,3);
+ const mult=k*R(4,10);const near=pick(terms.slice(5))+1;
+ let opts=[...tr.map(v=>({h:String(v),ok:true})),{h:String(mult),ok:false,tag:'pattern-multiple'},{h:String(near),ok:false,tag:k%2===0?'pattern-parity':'pattern-multiple'}];
+ if(new Set(opts.map(o=>o.h)).size<5||terms.includes(mult)||terms.includes(near))return null;
+ return {type:'ms',stem:`A pattern starts at <b>${a}</b> and follows the rule <b>add ${k}</b>.<br>Select <b>all</b> the numbers that will be in the pattern.`,options:shuf(opts),missTag:'pattern-multiple',ex:`The pattern is ${terms.slice(0,8).join(', ')}, ... Each number is ${a} more than a multiple of ${k}.`};
+});
+
+/* ===== Category 2 ===== */
+gen('dec-compare-ms','NSO.1.5','ms',L=>{
+ const W=L===3?R(1,4):0,B=W*100+R(2,8)*10;const fmt=(h,p)=>(h/100).toFixed(p);
+ const cand=shuf([{h:fmt(B+10,1),ok:true},{h:fmt(B+R(1,9),2),ok:true},{h:fmt(B+20,2),ok:true}]).slice(0,R(2,3));
+ const wrong=[{h:fmt(B-R(2,9),2),ok:false,tag:'longer-decimal-bigger'},{h:fmt(B,2),ok:false,tag:'equal-not-greater'},{h:fmt(W*100+(B-W*100)/10,2),ok:false,tag:'decimal-place'}];
+ return {type:'ms',stem:`Select <b>all</b> the decimals that are <b>greater than ${fmt(B,1)}</b>.`,options:shuf([...cand,...wrong]),missTag:'decimal-place',ex:`Write each as hundredths to compare: ${fmt(B,1)} = ${fmt(B,2)}. Greater means more than ${fmt(B,2)}.`};
+});
+gen('dec-numberline','NSO.1.5','mc',L=>{
+ let min,max,ticks=10,targ,vals,lab,fmt;
+ if(L<3){const a=R(0,6),t=R(2,8);min=a;max=a+1;targ=a+t/10;vals=[targ,a+(10-t)/10,a+(t+1)/10,a+(t-1)/10];if(10-t===t)vals[1]=a+(t+2)/10;fmt=v=>v.toFixed(1);lab=L===1?5:10;}
+ else{const a=R(1,5),u=R(1,8),t=R(2,8);min=a+u/10;max=a+(u+1)/10;targ=min+t/100;vals=[targ,min+(10-t)/100,min+(t+1)/100,min+(t-1)/100];if(10-t===t)vals[1]=min+(t+2)/100;fmt=v=>v.toFixed(2);lab=10;}
+ const tags=[null,'numberline-direction','numberline-count','numberline-count'];
+ const order=vals.map((v,i)=>({v,i})).sort((p,q)=>p.v-q.v);const letters=['A','B','C','D'];
+ const pts=order.map((o,j)=>[letters[j],o.v]);
+ const options=order.map((o,j)=>({h:`Point ${letters[j]}`,ok:o.i===0,tag:tags[o.i]}));
+ return {type:'mc',stem:`Which point is located at <b>${fmt(targ)}</b> on the number line?`,fig:numberLineSVG(min,max,ticks,pts,lab,v=>v.toFixed(L<3?(lab===5?1:0):2).replace(/\.0$/,'')),options,ex:`Each tick mark is ${L<3?'0.1':'0.01'}. Start at ${fmt(min)} on the left and count ${Math.round((targ-min)*(L<3?10:100))} jumps.`};
+});
+gen('tenth-more','NSO.2.6','eq',L=>{
+ const op=pick([10,-10,1,-1]);let X;
+ if(L===1){do{X=R(1,9)*100+R(11,88);}while((X%10===0)||X%100<12||X%100>87);}
+ else if(L===2){X=R(1,9)*100+(op>0?(op===10?R(90,98):R(1,9)*10+9):(op===-10?R(1,9):R(1,9)*10));}
+ else{X=op>0?R(1,9)*100+(op===10?R(90,99):99):R(1,9)*100+(op===-10?R(0,9):0);}
+ const ans=X+op;const word=`${Math.abs(op)===10?'0.1':'0.01'} ${op>0?'more':'less'}`;
+ return {type:'eq',stem:`What number is <b>${word}</b> than <b>${D2(X)}</b>?`,ans:ans/100,traps:numTraps(ans/100,[[(X+(Math.abs(op)===10?Math.sign(op):10*Math.sign(op)))/100,'tenth-hundredth'],[(X-op)/100,'more-less']]),ex:`${D2(X)} ${op>0?'+':'−'} ${Math.abs(op)===10?'0.10':'0.01'} = ${D2(ans)}.`};
+});
+gen('dec-add','NSO.2.7','eq',L=>{
+ if(L===1){const a=R(11,79),b=R(11,79);if((a%10)+(b%10)<10)return null;return {type:'eq',stem:`<b>${D1(a)} + ${D1(b)} = </b>${BOX}`,ans:(a+b)/10,traps:numTraps((a+b)/10,[[(a+b-10)/10,'regroup']]),ex:`Line up the decimal points. ${D1(a)} + ${D1(b)} = ${D1(a+b)}.`};}
+ if(L===2){const a=R(11,89),b=R(101,899);if(b%10===0)return null;const ans=(a*10+b)/100;const nm=pick(['Ava','Leo','Kai','Nia']);
+  return {type:'eq',stem:`${nm} ran <b>${D1(a)}</b> kilometers on Monday and <b>${D2(b)}</b> kilometers on Tuesday. How many kilometers did ${nm} run in all?`,ans,unit:'km',traps:numTraps(ans,[[(a+b)/100,'decimal-align'],[(a+b)/10,'decimal-align']]),ex:`Write ${D1(a)} as ${D2(a*10)}. Then ${D2(a*10)} + ${D2(b)} = ${D2(a*10+b)}.`};}
+ let A,B;do{A=R(31,99)*10;B=R(101,A-11);}while(B%10===0||(B%10)===0||Math.floor(B/10)%10<=Math.floor(A/10)%10&&B%10===0);
+ return {type:'eq',stem:`<b>${D1(A/10)} − ${D2(B)} = </b>${BOX}`,ans:(A-B)/100,traps:numTraps((A-B)/100,[[digitwiseSub(A,B)/100,'subtract-smaller-from-larger']]),ex:`Write ${D1(A/10)} as ${D2(A)}. Regroup: ${D2(A)} − ${D2(B)} = ${D2(A-B)}.`};
+});
+gen('tenths-hundredths','FR.1.1','eq',L=>{
+ if(L===1){const a=R(1,9);return {type:'eq',stem:`What number makes the equation true?<br><b>${F(a,10)} = ${F(BOX,100)}</b>`,ans:a*10,traps:numTraps(a*10,[[a,'equiv-copy'],[a+90,'add-to-both']]),ex:`Multiply the numerator and denominator by 10: ${F(a,10)} = ${F(a*10,100)}.`};}
+ if(L===2){const w=R(1,5),a=R(1,9);return {type:'eq',stem:`What number makes the equation true?<br><b>${M(w,a,10)} = ${w}&thinsp;${F(BOX,100)}</b>`,ans:a*10,traps:numTraps(a*10,[[a,'equiv-copy'],[a+90,'add-to-both']]),ex:`${F(a,10)} = ${F(a*10,100)}, so ${M(w,a,10)} = ${M(w,a*10,100)}.`};}
+ const n=R(11,39);if(n%10===0)return null;return {type:'eq',stem:`What number makes the equation true?<br><b>${F(n,10)} = ${F(BOX,100)}</b>`,ans:n*10,traps:numTraps(n*10,[[n,'equiv-copy'],[n+90,'add-to-both']]),ex:`${F(n,10)} = ${F(n*10,100)}. Ten tenths make one whole, and so do 100 hundredths.`};
+});
+gen('frac-dec','FR.1.2','eq',L=>{
+ if(L===1){const a=R(1,9);return {type:'eq',stem:`Write ${F(a,10)} as a decimal.`,ans:a/10,traps:numTraps(a/10,[[a/100,'decimal-place'],[a+.1,'decimal-notation']]),ex:`${F(a,10)} is ${ONES[a]} tenths = 0.${a}.`};}
+ if(L===2){const a=R(1,9);return {type:'eq',stem:`Write ${F(a,100)} as a decimal.`,ans:a/100,traps:numTraps(a/100,[[a/10,'decimal-place'],[a+.01,'decimal-notation']]),ex:`${F(a,100)} is ${ONES[a]} hundredths = 0.0${a}. The 0 holds the tenths place.`};}
+ const w=R(1,9),a=R(1,9);return {type:'eq',stem:`Write ${M(w,a,100)} as a decimal.`,ans:w+a/100,traps:numTraps(+(w+a/100).toFixed(2),[[+(w+a/10).toFixed(2),'decimal-place'],[+(w+a/1000).toFixed(3),'decimal-place']]),ex:`${M(w,a,100)} = ${w}.0${a}. Hundredths go two places after the point.`};
+});
+const BASEF=[[1,2],[2,3],[3,4],[3,5],[2,5],[4,5],[5,6],[3,8],[5,8],[1,3],[1,4]];
+gen('equiv-mc','FR.1.3','mc',L=>{
+ const [a,b]=L===3?pick([[5,4],[7,3],[9,4],[7,6],[5,3]]):pick(BASEF);const k=R(2,L===1?3:5);
+ const ds=[[F(a+k,b+k),'add-to-both'],[F(k*a,b),'multiply-one-part'],[F(a,k*b),'multiply-one-part'],[F(a+k*2,b+k*2),'add-to-both'],[F(b,a),'flip']];
+ return mcItem(`Which fraction is <b>equivalent</b> to ${F(a,b)}?`,F(k*a,k*b),ds,`Multiply the numerator and the denominator by ${k}: ${F(a,b)} = ${F(`${a} × ${k}`,`${b} × ${k}`)} = ${F(k*a,k*b)}.`);
+});
+gen('equiv-ms','FR.1.3','ms',L=>{
+ const [a,b]=L===3?pick([[5,4],[3,2],[7,4]]):pick(BASEF.filter(x=>x[1]<=6));const ks=shuf([2,3,4,5]).slice(0,R(2,3));
+ const wrong=[[a+1,b+1,'add-to-both'],[a+2,b+2,'add-to-both'],[2*a,3*b,'multiply-one-part'],[a*2,b*2+1,'multiply-one-part']].filter(([x,y])=>!equivFrac(x,y,a,b));
+ const opts=shuf([...ks.map(k=>({h:F(k*a,k*b),ok:true})),...shuf(wrong).slice(0,5-ks.length).map(([x,y,t])=>({h:F(x,y),ok:false,tag:t}))]);
+ return {type:'ms',stem:`Select <b>all</b> the fractions that are equivalent to ${F(a,b)}.`,options:opts,missTag:'equivalence-missed',ex:`Equivalent fractions come from multiplying the top and bottom by the same number: ${ks.map(k=>F(k*a,k*b)).join(', ')}.`};
+});
+gen('frac-compare-dd','FR.1.4','dd',L=>{
+ const dens=[2,3,4,5,6,8,10,12];let a,b,c,d,trap=false,html1,html2;
+ if(L===3){const w=R(1,3);a=R(1,2);b=pick([3,4]);c=w*4+pick([1,3]);d=4;const v1=w+a/b,v2=c/d;if(v1===v2)return null;html1=M(w,a,b);html2=F(c,d);
+  const ok=v1>v2?0:1;return {type:'dd',stem:`Select the symbol that makes the comparison true.<br><span class="big">${html1} [[0]] ${html2}</span>`,blanks:[{opts:['&gt;','&lt;','='],ok,tags:[0,1,2].map(i=>i===ok?null:'fraction-compare')}],ex:`${html2} = ${MV(v2,d)}. Compare: ${MV(v1,b)} ${v1>v2?'&gt;':'&lt;'} ${MV(v2,d)}.`};}
+ if(Math.random()<.2){[a,b]=pick(BASEF);const k=R(2,4);c=a*k;d=b*k;if(Math.random()<.5)[a,b,c,d]=[c,d,a,b];return {type:'dd',stem:`Select the symbol that makes the comparison true.<br><span class="big">${F(a,b)} [[0]] ${F(c,d)}</span>`,blanks:[{opts:['&gt;','&lt;','='],ok:2,tags:['equivalence-missed','equivalence-missed',null]}],ex:`${F(a,b)} and ${F(c,d)} are equivalent: multiply or divide top and bottom by the same number.`};}
+ let tries=0;do{b=pick(dens);d=pick(dens);a=R(1,b-1);c=R(1,d-1);trap=a>c&&b>d&&a/b<c/d||c>a&&d>b&&c/d<a/b;tries++;}while(((L===2&&!trap)||b===d||a*d===b*c)&&tries<200);
+ if(a*d===b*c||b===d)return null;const ok=a/b>c/d?0:1;
+ return {type:'dd',stem:`Select the symbol that makes the comparison true.<br><span class="big">${F(a,b)} [[0]] ${F(c,d)}</span>`,blanks:[{opts:['&gt;','&lt;','='],ok,tags:[0,1,2].map(i=>i===ok?null:(trap?'numerator-only':'fraction-compare'))}],ex:`Use a common denominator: ${F(a,b)} = ${F(a*d,b*d)} and ${F(c,d)} = ${F(c*b,b*d)}. ${a*d} ${a*d>c*b?'&gt;':'&lt;'} ${c*b}.`};
+});
+gen('frac-half-ms','FR.1.4','ms',L=>{
+ const one=L===3;const pool=one?[[9,8,1],[5,4,1],[11,10,1],[7,6,1],[7,8,0,'numerator-only'],[12,12,0,'equal-not-greater'],[3,4,0,'fraction-compare'],[9,10,0,'numerator-only']]
+  :[[4,6,1],[5,8,1],[7,10,1],[3,4,1],[7,12,1],[3,8,0,'fraction-compare'],[4,8,0,'equal-not-greater'],[5,12,0,'numerator-only'],[2,5,0,'fraction-compare'],[4,10,0,'numerator-only'],[5,10,0,'equal-not-greater']];
+ const tr=shuf(pool.filter(p=>p[2])).slice(0,R(2,3)),fa=shuf(pool.filter(p=>!p[2])).slice(0,5-tr.length);
+ return {type:'ms',stem:`Select <b>all</b> the fractions that are <b>greater than ${one?'1':F(1,2)}</b>.`,options:shuf([...tr,...fa]).map(([n,d,ok,tag])=>({h:F(n,d),ok:!!ok,tag})),missTag:'fraction-compare',ex:one?'A fraction is greater than 1 when the numerator is greater than the denominator.':'A fraction is greater than 1/2 when the numerator is more than half the denominator. 4/8 is equal to 1/2, not greater.'};
+});
+gen('decompose-ms','FR.2.1','ms',L=>{
+ if(L===3){const d=pick([3,4,5,6,8]),n=R(1,d-1);const tgt=M(2,n,d);
+  const opts=[{h:`1 + 1 + ${F(n,d)}`,ok:true},{h:`${F(d,d)} + ${F(d,d)} + ${F(n,d)}`,ok:true},{h:`1 + ${F(d+n,d)}`,ok:true},{h:`${F(2,d)} + ${F(n,d)}`,ok:false,tag:'whole-as-numerator'},{h:`1 + ${F(n,d)}`,ok:false,tag:'decompose-sum'}];
+  return {type:'ms',stem:`Select <b>all</b> the expressions that are equal to ${tgt}.`,options:shuf(opts).filter((_,i,a)=>true),missTag:'whole-as-numerator',ex:`2 wholes = ${F(d,d)} + ${F(d,d)} = ${F(2*d,d)}. So ${tgt} = ${F(2*d+n,d)}.`};}
+ const d=pick([6,8,10,12]),n=R(4,Math.min(9,d-1));const p=R(1,n-1),q=n-p;const p3=[1,R(1,n-2)];p3.push(n-p3[0]-p3[1]);if(p3[2]<1)return null;
+ const half=d/2;const opts=[{h:`${F(p,d)} + ${F(q,d)}`,ok:true},{h:p3.map(x=>F(x,d)).join(' + '),ok:true},{h:`${F(p,d)} + ${F(q+1,d)}`,ok:false,tag:'decompose-sum'},{h:`${F(p,half)} + ${F(q,half)}`,ok:false,tag:'add-denominators'}];
+ if(L===2)opts.push({h:`${F(n-1,d)} + ${F(1,d)}`,ok:true});
+ return {type:'ms',stem:`Select <b>all</b> the expressions that are equal to ${F(n,d)}.`,options:shuf(opts),missTag:'decompose-sum',ex:`The denominators must stay ${d}, and the numerators must add to ${n}. ${F(p,half)} + ${F(q,half)} = ${F(n,half)}, which is not ${F(n,d)}.`};
+});
+gen('frac-add','FR.2.2','frac',L=>{
+ const d=pick([3,4,5,6,8,10,12]);
+ if(L===1){const a=R(1,d-1),b=R(1,d-1);const sub=Math.random()<.4&&a!==b;const [x,y]=sub?[Math.max(a,b),Math.min(a,b)]:[a,b];const v=sub?(x-y)/d:(x+y)/d;
+  return {type:'frac',stem:`<b>${F(x,d)} ${sub?'−':'+'} ${F(y,d)} = </b>${BOX}`,ans:v,mixed:true,traps:sub?[]:numTraps(v,[[(x+y)/(2*d),'add-denominators']]),ex:`Keep the denominator ${d}. ${sub?'Subtract':'Add'} the numerators: ${x} ${sub?'−':'+'} ${y} = ${sub?x-y:x+y}. Answer: ${F(sub?x-y:x+y,d)}${!sub&&x+y>d?` = ${MV(v,d)}`:''}.`};}
+ if(L===2){const w1=R(1,5),w2=R(1,4);let a,b;do{a=R(1,d-1);b=R(1,d-1);}while(a+b<=d);const v=w1+w2+(a+b)/d;
+  return {type:'frac',stem:`<b>${M(w1,a,d)} + ${M(w2,b,d)} = </b>${BOX}`,ans:v,mixed:true,traps:numTraps(v,[[w1+w2+(a+b)/(2*d),'add-denominators']]),ex:`Add wholes: ${w1+w2}. Add fractions: ${F(a+b,d)} = ${MV((a+b)/d,d)}. Total: ${MV(v,d)}.`};}
+ const w1=R(3,6),w2=R(1,w1-1);let a,b;do{a=R(1,d-2);b=R(a+1,d-1);}while(b<=a);const v=w1-w2+(a-b)/d;
+ return {type:'frac',stem:`<b>${M(w1,a,d)} − ${M(w2,b,d)} = </b>${BOX}`,ans:v,mixed:true,traps:numTraps(v,[[w1-w2+(b-a)/d,'fraction-borrow']]),ex:`${F(a,d)} is less than ${F(b,d)}, so regroup: ${M(w1,a,d)} = ${M(w1-1,a+d,d)}. Then ${M(w1-1,a+d,d)} − ${M(w2,b,d)} = ${MV(v,d)}.`};
+});
+gen('frac-word','AR.1.2','frac',L=>{
+ const d=pick([4,6,8]);const nm=pick(['Lina','Maya','Sam','Theo']);
+ if(L===1){let a,b;do{a=R(1,d-1);b=R(1,d-1);}while(a+b>=d*2);const v=(a+b)/d;return {type:'frac',stem:`${nm} walked ${F(a,d)} mile to the park and ${F(b,d)} mile to the store. How far did ${nm} walk in all?`,ans:v,mixed:true,unit:'miles',traps:numTraps(v,[[(a+b)/(2*d),'add-denominators'],[Math.abs(a-b)/d,'operation-choice']].filter(t=>t[0]>0)),ex:`${F(a,d)} + ${F(b,d)} = ${F(a+b,d)}${a+b>=d?` = ${MV(v,d)}`:''} miles.`};}
+ if(L===2){const w1=R(3,6),w2=R(1,w1-1);let a,b;do{a=R(1,d-1);b=R(1,d-1);}while(a>=b);const v=w1-w2+(a-b)/d;return {type:'frac',stem:`A ribbon is ${M(w1,a,d)} feet long. ${nm} cuts off ${M(w2,b,d)} feet. How much ribbon is left?`,ans:v,mixed:true,unit:'feet',traps:numTraps(v,[[w1+w2+(a+b)/d,'operation-choice'],[w1-w2+(b-a)/d,'fraction-borrow']]),ex:`Regroup ${M(w1,a,d)} as ${M(w1-1,a+d,d)}. ${M(w1-1,a+d,d)} − ${M(w2,b,d)} = ${MV(v,d)} feet.`};}
+ const w=R(5,8),a=R(1,d-1),b=R(1,d-1),c=R(1,d-1);const tot=w+a/d,u1=1+b/d,u2=1+c/d;const v=tot-u1-u2;if(v<=0)return null;
+ return {type:'frac',stem:`${nm} had ${M(w,a,d)} cups of flour. ${nm} used ${M(1,b,d)} cups for bread and ${M(1,c,d)} cups for muffins. How many cups of flour are left?`,ans:v,mixed:true,unit:'cups',traps:numTraps(v,[[tot-u1,'two-step-stopped'],[u1+u2,'answered-different-question']]),ex:`Used: ${M(1,b,d)} + ${M(1,c,d)} = ${MV(u1+u2,d)}. Left: ${M(w,a,d)} − ${MV(u1+u2,d)} = ${MV(v,d)} cups.`};
+});
+gen('tenth-hundredth-add','FR.2.3','frac',L=>{
+ const a=R(1,9),b=R(1,99);if(b%10===0)return null;const v=(10*a+b)/100;if(v>=1&&L<3)return null;
+ const stem=L===3?`Mia filled ${F(a,10)} of a jar with red beads and ${F(b,100)} of the jar with blue beads. What fraction of the jar is filled?`:`<b>${F(a,10)} + ${F(b,100)} = </b>${BOX}`;
+ return {type:'frac',stem:stem+'<br><span class="sub">Enter your answer as a fraction with a denominator of 100.</span>',ans:v,mixed:false,traps:numTraps(v,[[(a+b)/110,'add-denominators'],[(a+b)/100,'no-equivalence']]),ex:`Change ${F(a,10)} to ${F(a*10,100)}. Then ${F(a*10,100)} + ${F(b,100)} = ${F(10*a+b,100)}.`};
+});
+gen('frac-times','FR.2.4','frac',L=>{
+ const b=pick([3,4,5,6,8,10]);const a=L===1?1:R(2,b-1);const n=R(L===3?4:2,L===3?9:5);const v=n*a/b;
+ return {type:'frac',stem:`<b>${n} × ${F(a,b)} = </b>${BOX}`,ans:v,mixed:true,traps:numTraps(v,[[a/b,'multiply-denominator'],[a/(n*b),'multiply-denominator'],[(n+a)/b,'operation-choice']]),ex:`${n} × ${F(a,b)} means ${n} groups of ${F(a,b)}: ${F(`${n} × ${a}`,b)} = ${F(n*a,b)}${n*a>=b?` = ${MV(v,b)}`:''}.`};
+});
+gen('frac-times-word','AR.1.3','mc',L=>{
+ const b=pick([3,4,5,8]);const a=R(1,b-1);const n=R(L===1?2:3,L===1?4:8);const v=n*a/b;
+ const ctx=pick([[`Each batch of muffins uses ${F(a,b)} cup of sugar. How much sugar is needed for <b>${n}</b> batches?`,'cups'],[`A snail crawls ${F(a,b)} foot each minute. How far does it crawl in <b>${n}</b> minutes?`,'feet']]);
+ const show=v>=1&&Math.random()<.5?MV(v,b):F(n*a,b);
+ return mcItem(ctx[0],`${show} ${ctx[1]}`,[[`${F(n*a,n*b)} ${ctx[1]}`,'multiply-denominator'],[`${F(n+a,b)} ${ctx[1]}`,'operation-choice'],[`${F(a,n*b)} ${ctx[1]}`,'multiply-denominator'],[`${F(n*a+1,b)} ${ctx[1]}`,'computation']],`${n} × ${F(a,b)} = ${F(n*a,b)}${n*a>=b?` = ${MV(v,b)}`:''} ${ctx[1]}.`);
+});
+gen('money','M.2.2','eq',L=>{
+ const items=[['a book',R(450,1295)],['a pen',R(125,395)],['a notebook',R(199,575)],['a snack',R(150,425)],['a toy car',R(375,899)]];
+ const [i1,i2]=shuf(items);const nm=pick(['Lina','Omar','Grace','Diego']);
+ if(L===1){const have=R(5,15)*100+pick([0,25,50,75]),earn=R(150,650);return {type:'eq',stem:`${nm} has <b>${money(have)}</b>. Then ${nm} earns <b>${money(earn)}</b>. How much money does ${nm} have now?`,ans:(have+earn)/100,pre:'$',traps:numTraps((have+earn)/100,[[(have-earn)/100,'operation-choice']]),ex:`${money(have)} + ${money(earn)} = ${money(have+earn)}.`};}
+ const paid=pick([2000,2000,1500,5000]);const t=i1[1]+i2[1];if(t>=paid)return null;const ch=paid-t;
+ return {type:'eq',stem:`${nm} buys ${i1[0]} for <b>${money(i1[1])}</b> and ${i2[0]} for <b>${money(i2[1])}</b>. ${nm} pays with a <b>${money(paid)}</b> bill. How much change should ${nm} get?`,ans:ch/100,pre:'$',traps:numTraps(ch/100,[[t/100,'answered-different-question'],[(paid-i1[1])/100,'two-step-stopped'],[digitwiseSub(paid,t)/100,'subtract-smaller-from-larger']]),ex:`Total: ${money(i1[1])} + ${money(i2[1])} = ${money(t)}. Change: ${money(paid)} − ${money(t)} = ${money(ch)}.`};
+});
+
+/* ===== Category 3 ===== */
+const ANGT=['acute','right','obtuse','straight','reflex'];
+const angType=d=>d<90?'acute':d===90?'right':d<180?'obtuse':d===180?'straight':'reflex';
+gen('angle-classify','GR.1.1','mc',L=>{
+ let deg,opt={rot:R(0,1)?0:R(10,40)};
+ if(L===1)deg=pick([30,45,60,90,120,135,150,180]);
+ else if(L===2){deg=pick([80,85,95,100,110,70]);if(deg>90){opt.r1=55;opt.r2=60;}else{opt.r1=140;opt.r2=135;}opt.label=deg+'°';}
+ else{deg=pick([200,230,250,280,300,180]);opt.label=deg+'°';opt.rot=0;}
+ if(deg===180)opt.rot=0;const t=angType(deg);
+ const others=ANGT.filter(x=>x!==t);const ch=shuf(others).slice(0,3);if(t==='reflex'&&!ch.includes('obtuse'))ch[0]='obtuse';if(t==='obtuse'&&!ch.includes('acute'))ch[0]='acute';
+ const tagFor=x=>t==='reflex'?'reflex-confusion':(L===2&&((t==='obtuse'&&x==='acute')||(t==='acute'&&x==='obtuse'))?'angle-ray-length':'angle-boundary');
+ const options=shuf([{h:t,ok:true},...ch.map(x=>({h:x,ok:false,tag:tagFor(x)}))]);
+ return {type:'mc',stem:'Which word best describes the angle?',fig:angleSVG(deg,opt),options,ex:`This angle measures ${deg}°. ${t==='acute'?'Less than 90°: acute.':t==='right'?'Exactly 90°: right.':t==='obtuse'?'Between 90° and 180°: obtuse.':t==='straight'?'Exactly 180°: straight.':'More than 180°: reflex.'} The length of the rays does not change the angle.`};
+});
+gen('angle-ms','GR.1.1','ms',L=>{
+ const T=L===3?pick(['reflex','obtuse']):pick(['acute','obtuse']);
+ const pools={acute:{ok:[15,45,60,75,89],no:[[90,'angle-boundary'],[91,'angle-boundary'],[120,'angle-boundary'],[100,'angle-boundary']]},obtuse:{ok:[95,120,135,170,179,91],no:[[90,'angle-boundary'],[180,'angle-boundary'],[45,'angle-boundary'],[200,'reflex-confusion'],[89,'angle-boundary']]},reflex:{ok:[181,200,270,315,350],no:[[180,'angle-boundary'],[179,'reflex-confusion'],[150,'reflex-confusion'],[360,'reflex-confusion']]}};
+ const p=pools[T];const tr=shuf(p.ok).slice(0,R(2,3)),fa=shuf(p.no).slice(0,6-tr.length-1);
+ return {type:'ms',stem:`Select <b>all</b> the angle measures that are <b>${T}</b>.`,options:shuf([...tr.map(v=>({h:v+'°',ok:true})),...fa.map(([v,t])=>({h:v+'°',ok:false,tag:t}))]),missTag:'angle-boundary',ex:'Acute: less than 90°. Right: exactly 90°. Obtuse: more than 90° and less than 180°. Straight: 180°. Reflex: more than 180°.'};
+});
+gen('protractor','GR.1.2','eq',L=>{
+ let s,e,m;
+ if(L<3){m=L===1?R(2,16)*10:R(4,34)*5;if(m%10===0&&L===2)m+=5;if(m>=180)m=175;if(Math.random()<.5){s=0;e=m;}else{s=180;e=180-m;}}
+ else{s=R(1,6)*10;m=R(3,22)*5;e=s+m;if(e>=180)return null;}
+ const traps=L<3?[[180-m,'protractor-scale']]:[[e,'protractor-start'],[180-e,'protractor-scale'],[180-s,'protractor-start']];
+ return {type:'eq',stem:'What is the measure of the angle shown on the protractor?',fig:protractorSVG(s,e,5),ans:m,unit:'°',traps:numTraps(m,traps),ex:L<3?`Start at the 0 where one ray sits (${s===0?'the right side, outer numbers':'the left side, inner numbers'}). Read the same scale where the other ray crosses: ${m}°.`:`One ray is on ${s}, the other on ${e}. ${e} − ${s} = ${m}°.`};
+});
+function splitAngleSVG(total,parts,labels){
+ const cx=total===90?120:210,cy=190,r=150;let g=`<line x1="${total===180?cx-r:cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#1d2433" stroke-width="3"/>`;
+ let acc=0;const rays=[0];parts.forEach(p=>{acc+=p;rays.push(acc);});
+ rays.forEach((a,i)=>{if(a===0||(a===180))return;const q=pt(cx,cy,r,a);g+=`<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="#1d2433" stroke-width="3"/>`;});
+ if(total===90){const p1=pt(cx,cy,16,0),p2=pt(cx,cy,16,90);g+=`<path d="M${p1[0]},${p1[1]} L${p1[0]},${p2[1]} L${p2[0]},${p2[1]}" fill="none" stroke="#2457c5" stroke-width="2"/>`;}
+ acc=0;parts.forEach((p,i)=>{const mid=acc+p/2;acc+=p;const q=pt(cx,cy,p<30?110:72,mid);g+=`<text x="${q[0]}" y="${q[1]+5}" text-anchor="middle" font-size="16" font-weight="700" fill="${labels[i]==='?'?'#c53b3b':'#2457c5'}">${labels[i]}</text>`;});
+ g+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#1d2433"/>`;return SV(total===90?320:420,210,g);
+}
+gen('angle-unknown','GR.1.3','eq',L=>{
+ if(L===1){const a=R(4,14)*5,x=90-a;const sw=Math.random()<.5;return {type:'eq',stem:'The angle shown is a <b>right angle</b>. It is split into two angles. What is the measure of the unknown angle?',fig:splitAngleSVG(90,sw?[a,x]:[x,a],sw?[a+'°','?']:['?',a+'°']),ans:x,unit:'°',traps:numTraps(x,[[90+a,'operation-choice'],[180-a,'wrong-total']]),ex:`A right angle is 90°. 90 − ${a} = ${x}°.`};}
+ if(L===2){const a=R(6,30)*5,x=180-a;const sw=Math.random()<.5;return {type:'eq',stem:'The angles are on a <b>straight line</b>. What is the measure of the unknown angle?',fig:splitAngleSVG(180,sw?[a,x]:[x,a],sw?[a+'°','?']:['?',a+'°']),ans:x,unit:'°',traps:numTraps(x,[[180+a,'operation-choice'],[90-a,'wrong-total'],[360-a,'wrong-total']].filter(t=>t[0]>0)),ex:`A straight angle is 180°. 180 − ${a} = ${x}°.`};}
+ const a=R(5,14)*5,b=R(5,14)*5,x=180-a-b;if(x<20)return null;const lab=shuf([[a,a+'°'],[b,b+'°'],[x,'?']]);
+ return {type:'eq',stem:'Three angles together make a <b>straight line</b>. What is the measure of the unknown angle?',fig:splitAngleSVG(180,lab.map(l=>l[0]),lab.map(l=>l[1])),ans:x,unit:'°',traps:numTraps(x,[[180-a,'two-step-stopped'],[180-b,'two-step-stopped'],[a+b,'operation-choice']]),ex:`${a} + ${b} = ${a+b}. 180 − ${a+b} = ${x}°.`};
+});
+gen('rect','GR.2.1','eq',L=>{
+ const u=pick(['cm','ft','m','in']);const l=R(6,18),w=R(3,l-1);const A=l*w,P=2*(l+w);
+ if(L===1){const askA=Math.random()<.5;return {type:'eq',stem:`What is the <b>${askA?'area':'perimeter'}</b> of the rectangle?`,fig:rectSVG(`${l} ${u}`,`${w} ${u}`,u),ans:askA?A:P,unit:askA?`square ${u}`:u,traps:numTraps(askA?A:P,[[askA?P:A,'perimeter-area'],[l+w,'half-perimeter']]),ex:askA?`Area = length × width = ${l} × ${w} = ${A} square ${u}.`:`Perimeter = ${l} + ${w} + ${l} + ${w} = ${P} ${u}.`};}
+ if(L===2)return {type:'eq',stem:`A rectangular garden has an area of <b>${A} square ${u}</b>. Its length is <b>${l} ${u}</b>. What is the width?`,fig:rectSVG(`${l} ${u}`,`? ${u}`,u),ans:w,unit:u,traps:numTraps(w,[[A-l,'inverse-operation'],[A*l,'inverse-operation'],[(A-2*l)/2,'perimeter-area']].filter(t=>t[0]>0&&Number.isInteger(t[0]))),ex:`Area = length × width, so ${l} × ${BOX} = ${A}. ${A} ÷ ${l} = ${w} ${u}.`};
+ return {type:'eq',stem:`A rectangle has a perimeter of <b>${P} ${u}</b>. Its length is <b>${l} ${u}</b>. What is the width?`,fig:rectSVG(`${l} ${u}`,`? ${u}`,u),ans:w,unit:u,traps:numTraps(w,[[P-l,'half-perimeter'],[P-2*l,'half-perimeter'],[Number.isInteger(P/l)?P/l:null,'perimeter-area']]),ex:`Two lengths: 2 × ${l} = ${2*l}. ${P} − ${2*l} = ${P-2*l} for the two widths. ${P-2*l} ÷ 2 = ${w} ${u}.`};
+});
+gen('same-perim','GR.2.2','mc',L=>{
+ if(L===3&&Math.random()<.5){const A=pick([24,36,48]);const dims=[];for(let w=1;w*w<=A;w++)if(A%w===0)dims.push([A/w,w]);const best=dims.reduce((p,q)=>(p[0]+p[1])>(q[0]+q[1])?q:p);const sel=shuf(dims.filter(d=>d!==best)).slice(0,3);
+  return mcItem(`Four rectangles each have an area of <b>${A} square feet</b>. Which rectangle has the <b>least perimeter</b>?`,`${best[0]} ft by ${best[1]} ft`,sel.map(d=>[`${d[0]} ft by ${d[1]} ft`,'area-compare']),`Perimeters: ${dims.map(d=>`${d[0]}×${d[1]} → ${2*(d[0]+d[1])} ft`).join('; ')}. The one closest to a square has the least perimeter.`);}
+ const P=pick([16,20,24,28,32]);const h=P/2;const dims=[];for(let w=1;w<=h/2;w++)dims.push([h-w,w]);const most=L===3?false:true;
+ const target=most?dims[dims.length-1]:dims[0];const sel=shuf(dims.filter(d=>d!==target)).slice(0,2);const big=[h/2+1,h/2+1];
+ return mcItem(`A gardener has <b>${P} feet</b> of fence for a rectangular garden and uses all of it. Which garden has the <b>${most?'greatest':'least'} area</b>?`,`${target[0]} ft by ${target[1]} ft`,[...sel.map(d=>[`${d[0]} ft by ${d[1]} ft`,'area-compare']),[`${big[0]} ft by ${big[1]} ft`,'perimeter-area'],[`${dims[1][0]} ft by ${dims[1][1]} ft`,'area-compare']],`Each choice with perimeter ${P} ft: ${dims.map(d=>`${d[0]}×${d[1]} = ${d[0]*d[1]} sq ft`).join(', ')}. ${big[0]} by ${big[1]} would need ${2*(big[0]+big[1])} ft of fence.`);
+});
+gen('ruler','M.1.1','frac',L=>{
+ const den=L===1?2:L===2?4:8,start=L===3?1:0;let k;do{k=R(den*1+1,den*4+den/2);}while(k%den===0||(L===3&&k%2===0&&Math.random()<.6));const len=k/den;if(start+len>5.8)return null;
+ return {type:'frac',stem:`What is the length of the pencil, in inches?`,fig:rulerSVG(start,len,den),ans:len,mixed:true,unit:'inches',traps:numTraps(len,[[start+len,'ruler-start'],[len+1/den,'ruler-ticks'],[len-1/den,'ruler-ticks']].filter(t=>start||t[1]!=='ruler-start')),ex:`${start?`The pencil starts at 1 inch and ends at ${MT(start+len,den)}. ${MT(start+len,den)} − 1 = ${MT(len,den)}`:`Each inch is split into ${den} parts. The pencil ends at ${MT(len,den)}`} inches.`};
+});
+const CONV=[['feet','inches',12],['yards','feet',3],['pounds','ounces',16],['kilograms','grams',1000],['kilometers','meters',1000],['meters','centimeters',100],['centimeters','millimeters',10],['gallons','quarts',4],['quarts','pints',2],['hours','minutes',60],['minutes','seconds',60],['liters','milliliters',1000]];
+gen('convert','M.1.2','eq',L=>{
+ const [big,small,f]=pick(L===2?CONV.filter(c=>c[2]!==1000&&c[2]!==10):CONV);
+ if(L===1){const n=R(2,f>=100?9:12);const ans=n*f;return {type:'eq',stem:`<b>${n} ${big} = ${BOX} ${small}</b>`,ans,unit:small,traps:numTraps(ans,[[f!==10?n*10:null,'conversion-base10'],[f===1000?n*100:f===100?n*1000:null,'conversion-factor'],[n+f,'operation-choice']]),ex:`1 ${big.replace(/s$/,'')} = ${C(f)} ${small}. ${n} × ${C(f)} = ${C(ans)} ${small}.`};}
+ if(L===2){const n=R(2,9),r=R(1,f-1);const ans=n*f+r;return {type:'eq',stem:`<b>${n} ${big} ${r} ${small} = ${BOX} ${small}</b>`,ans,unit:small,traps:numTraps(ans,[[n*10+r,'conversion-base10'],[n*f,'two-step-stopped'],[n+r,'operation-choice'],[n*100+r,'conversion-base10']]),ex:`${n} × ${f} = ${n*f} ${small}. Add ${r} more: ${n*f} + ${r} = ${ans} ${small}.`};}
+ const n=R(3,12),tot=n*f;return {type:'eq',stem:`<b>${C(tot)} ${small} = ${BOX} ${big}</b>`,ans:n,unit:big,traps:numTraps(n,[[tot*f,'conversion-direction'],[tot/10,'conversion-base10']].filter(t=>Number.isInteger(t[0]))),ex:`Small unit to big unit means FEWER: divide. ${C(tot)} ÷ ${C(f)} = ${n} ${big}.`};
+});
+const pad=n=>String(n).padStart(2,'0');
+gen('elapsed','M.2.1','eq',L=>{
+ const nm=pick(['A movie','Soccer practice','A play','A field trip']);
+ if(L<3){const h=R(1,8),m=R(1,11)*5,H=L===1?R(0,1):R(1,2),Mi=L===1?R(1,11)*5:R(6,11)*5;if(L===1&&m+Mi>=60&&Math.random()<.5)return null;const tot=h*60+m+H*60+Mi;const eh=Math.floor(tot/60),em=tot%60;if(eh>11)return null;
+  const ans=`${eh}:${pad(em)}`;const tr=[[`${h+H}:${m+Mi}`,'time-base-100']];if(m+Mi>=100)tr.push([`${h+H+1}:${pad(m+Mi-100)}`,'time-base-100']);
+  return {type:'eq',kind:'time',stem:`${nm} starts at <b>${h}:${pad(m)} p.m.</b> It lasts <b>${H?H+' hour'+(H>1?'s ':' '):''}${Mi} minutes</b>. At what time does it end?<br><span class="sub">Enter the time like 4:35</span>`,ans,traps:numTraps(ans,tr),ex:`Start at ${h}:${pad(m)}. Add ${H} hour${H!==1?'s':''}: ${h+H}:${pad(m)}. Add ${Mi} minutes: ${ans} p.m. Remember 60 minutes = 1 hour.`};}
+ const h=R(1,6),m=R(5,11)*5,dur=R(65,115);const st=h*60+m,en=st+dur;const eh=Math.floor(en/60),em=en%60;const naive=(eh*100+em)-(h*100+m);
+ return {type:'eq',stem:`Swim practice starts at <b>${h}:${pad(m)}</b> and ends at <b>${eh}:${pad(em)}</b>. How many <b>minutes</b> long is practice?`,ans:dur,unit:'minutes',traps:numTraps(dur,[[naive,'time-base-100'],[dur-60,'time-base-100']]),ex:`From ${h}:${pad(m)} to ${eh}:${pad(m)} is 60 minutes. Then ${eh}:${pad(m)} to ${eh}:${pad(em)} is ${dur-60} more. Total ${dur} minutes.`};
+});
+gen('distance','M.2.1','eq',L=>{
+ if(L<3){const lap=pick([200,250,400,150]),n=R(3,6),extra=R(2,9)*50;const ans=lap*n+extra;return {type:'eq',stem:`Kai swims <b>${n}</b> laps. Each lap is <b>${lap} meters</b>. Then he swims <b>${extra} more meters</b>. How many meters does he swim in all?`,ans,unit:'meters',traps:numTraps(ans,[[lap*n,'two-step-stopped'],[lap+n+extra,'operation-choice'],[lap*(n+extra),'operation-choice']]),ex:`${n} × ${lap} = ${C(lap*n)}. ${C(lap*n)} + ${extra} = ${C(ans)} meters.`};}
+ const km=R(3,9),done=R(km-3>0?km-3:1,km-1)*1000+R(1,19)*50;const ans=km*1000-done;
+ return {type:'eq',stem:`A race is <b>${km} kilometers</b> long. Ana has run <b>${C(done)} meters</b>. How many <b>more meters</b> does Ana need to run?`,ans,unit:'meters',traps:numTraps(ans,[[digitwiseSub(km*1000,done),'subtract-smaller-from-larger'],[km*100-done,'conversion-factor'],[km*1000+done,'operation-choice']].filter(t=>t[0]>0)),ex:`${km} km = ${C(km*1000)} meters. ${C(km*1000)} − ${C(done)} = ${C(ans)} meters.`};
+});
+function plotData(L){const den=L===3?8:4,lo=pick([0,1]);const steps=den*2;let counts;
+ for(let t=0;t<50;t++){counts=Array(steps+1).fill(0);const startI=R(0,3),span=R(4,6);for(let i=startI;i<=Math.min(steps,startI+span);i++)counts[i]=R(0,3);const m=R(startI,Math.min(steps,startI+span));counts[m]=4;const tot=counts.reduce((a,b)=>a+b,0);if(tot>=9&&tot<=15&&counts.filter(c=>c===4).length===1)break;}
+ const vals=[];counts.forEach((c,i)=>{for(let k=0;k<c;k++)vals.push(lo+i/den);});
+ const title=pick(['Lengths of Ribbons (inches)','Heights of Seedlings (inches)','Rainfall Each Day (inches)','Lengths of Leaves (inches)']);
+ return {den,lo,steps,counts,vals,title,fig:linePlotSVG(lo,den,steps,counts,title)};}
+gen('lineplot-count','DP.1.1','eq',L=>{
+ const d=plotData(L);const tot=d.vals.length;
+ if(L===1)return {type:'eq',stem:'The line plot shows data that a class collected. How many measurements are shown in all?',fig:d.fig,ans:tot,traps:numTraps(tot,[[d.counts.filter(c=>c>0).length,'plot-count-x'],[tot-1,'computation'],[tot+1,'computation']]),ex:`Count every X: ${d.counts.filter(c=>c).join(' + ')} = ${tot}.`};
+ const present=[...new Set(d.vals)].sort((a,b)=>a-b);const X=present[R(1,present.length-2)];const gt=d.vals.filter(v=>v>X).length,ge=d.vals.filter(v=>v>=X).length;
+ return {type:'eq',stem:`How many measurements are <b>greater than ${MV(X,d.den)}</b> inches?`,fig:d.fig,ans:gt,traps:numTraps(gt,[[ge,'greater-vs-equal'],[d.vals.filter(v=>v<X).length,'answered-different-question']]),ex:`Count the X marks to the RIGHT of ${MT(X,d.den)}: ${gt}. The X marks at ${MT(X,d.den)} are equal, not greater.`};
+});
+gen('lineplot-stats','DP.1.2','mc',L=>{
+ const d=plotData(L);const v=d.vals.slice().sort((a,b)=>a-b);const mode=d.lo+d.counts.indexOf(4)/d.den,range=v[v.length-1]-v[0],max=v[v.length-1];
+ if(L===1){const med=v[Math.floor(v.length/2)];const it=mcItem('What is the <b>mode</b> of the data in the line plot?',`${MV(mode,d.den)} inches`,[[`${MV(med,d.den)} inches`,'stat-confusion'],[`${MV(max,d.den)} inches`,'stat-confusion'],[`${MV(range,d.den)} inches`,'stat-confusion'],[`${MV(v[0],d.den)} inches`,'stat-confusion'],[`${MV(mode+1/d.den,d.den)} inches`,'computation']],`The mode is the value with the most X marks: ${MT(mode,d.den)} has 4.`);it.fig=d.fig;return it;}
+ if(L===2)return {type:'frac',stem:'What is the <b>range</b> of the data in the line plot, in inches?',fig:d.fig,ans:range,mixed:true,unit:'inches',traps:numTraps(range,[[max,'range-max'],[mode,'stat-confusion']]),ex:`Range = greatest − least = ${MT(max,d.den)} − ${MT(v[0],d.den)} = ${MT(range,d.den)} inches.`};
+ if(v.length%2===0)return null;const med=v[(v.length-1)/2];
+ return {type:'frac',stem:'What is the <b>median</b> of the data in the line plot, in inches?',fig:d.fig,ans:med,mixed:true,unit:'inches',traps:numTraps(med,[[mode,'stat-confusion'],[range,'stat-confusion']]),ex:`There are ${v.length} values. The median is the ${(v.length+1)/2}th value counting from the least: ${MT(med,d.den)} inches.`};
+});
+gen('stemleaf','DP.1.2','eq',L=>{
+ const stems=[2,3,4,5];let data=[];stems.forEach(s=>{const k=R(1,4);for(let i=0;i<k;i++)data.push(s*10+R(0,9));});data.sort((a,b)=>a-b);if(L===3&&data.length%2===0)data.pop();
+ const rows=stems.map(s=>`<tr><td class="st">${s}</td><td>${data.filter(x=>Math.floor(x/10)===s).map(x=>x%10).join(' &nbsp;')}</td></tr>`).join('');
+ const fig=`<table class="stemleaf"><caption>Points Scored in Basketball Games</caption><tr><th>Stem</th><th>Leaf</th></tr>${rows}<tr><td colspan="2" class="key">Key: 3 | 6 means 36 points</td></tr></table>`;
+ const max=data[data.length-1],min=data[0];
+ if(L===1)return {type:'eq',stem:'How many games are shown in the stem-and-leaf plot?',fig,ans:data.length,traps:numTraps(data.length,[[stems.length,'stemleaf-read']]),ex:`Each leaf is one game. Count the leaves: ${data.length}.`};
+ if(L===2)return {type:'eq',stem:'What is the <b>range</b> of the points scored?',fig,ans:max-min,traps:numTraps(max-min,[[max,'range-max'],[Math.floor(max/10)-Math.floor(min/10),'stemleaf-read'],[max%10-min%10,'stemleaf-read']].filter(t=>t[0]>0)),ex:`Greatest: ${max}. Least: ${min}. Range: ${max} − ${min} = ${max-min}.`};
+ const med=data[(data.length-1)/2];return {type:'eq',stem:'What is the <b>median</b> number of points scored?',fig,ans:med,traps:numTraps(med,[[max-min,'stat-confusion'],[med%10,'stemleaf-read']]),ex:`List in order: ${data.join(', ')}. The middle value is ${med}.`};
+});
+gen('data-word','DP.1.3','eq',L=>{
+ const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];const vals=days.map(()=>R(105,480));if(new Set(vals).size<5)return null;
+ const fig=`<table class="dtable"><caption>Books Sold at the Book Fair</caption><tr><th>Day</th><th>Books Sold</th></tr>${days.map((d,i)=>`<tr><td>${d}</td><td>${vals[i]}</td></tr>`).join('')}</table>`;
+ const mx=Math.max(...vals),mn=Math.min(...vals);
+ if(L===1){const [i,j]=shuf([0,1,2,3,4]);return {type:'eq',stem:`How many books were sold on <b>${days[i]}</b> and <b>${days[j]}</b> combined?`,fig,ans:vals[i]+vals[j],traps:numTraps(vals[i]+vals[j],[[Math.abs(vals[i]-vals[j]),'operation-choice']]),ex:`${vals[i]} + ${vals[j]} = ${vals[i]+vals[j]}.`};}
+ if(L===2)return {type:'eq',stem:'How many <b>more</b> books were sold on the day with the most sales than on the day with the fewest sales?',fig,ans:mx-mn,traps:numTraps(mx-mn,[[mx+mn,'operation-choice'],[mx,'answered-different-question']]),ex:`Most: ${mx}. Fewest: ${mn}. ${mx} − ${mn} = ${mx-mn}.`};
+ const p=R(3,6);return {type:'eq',stem:`Each book costs <b>$${p}</b>. How much <b>more money</b> was made on the day with the most sales than on the day with the fewest sales?`,fig,ans:(mx-mn)*p,pre:'$',traps:numTraps((mx-mn)*p,[[mx-mn,'two-step-stopped'],[mx*p,'answered-different-question']]),ex:`${mx} − ${mn} = ${mx-mn} more books. ${mx-mn} × $${p} = $${(mx-mn)*p}.`};
+});
+
+function makeItem(g,L){for(let t=0;t<40;t++){let it;try{it=g.make(L);}catch(e){it=null;}if(it&&valid(it))return Object.assign(it,{gen:g.id,bm:g.bm,cat:g.cat,lvl:L});}return null;}
+function valid(it){
+ if(it.type==='mc')return it.options.length===4&&it.options.filter(o=>o.ok).length===1&&new Set(it.options.map(o=>o.h)).size===4;
+ if(it.type==='ms')return it.options.length>=4&&it.options.some(o=>o.ok)&&it.options.some(o=>!o.ok)&&new Set(it.options.map(o=>o.h)).size===it.options.length;
+ if(it.type==='eq')return it.kind==='time'?!!it.ans:Number.isFinite(it.ans)&&it.ans>=0;
+ if(it.type==='frac')return Number.isFinite(it.ans)&&it.ans>0;
+ if(it.type==='dd')return it.blanks.every(b=>new Set(b.opts).size===b.opts.length&&b.ok>=0);
+ if(it.type==='match')return it.rows.length>=3;
+ if(it.type==='multi')return it.parts.every(p=>Number.isFinite(p.ans));
+ return false;
+}
+
+
+/* ===== Lina FAST Math: app ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=h=>String(h||'').replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&thinsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const TYPE_NAME={mc:'Multiple choice',ms:'Select all that apply',eq:'Type the answer',frac:'Fraction entry',dd:'Drop-down',match:'Table match (true/false)',multi:'Two-part'};
+const fmtClock=s=>{s=Math.max(0,Math.round(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+const fmtDate=ts=>new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
+
+/* ---------- storage ---------- */
+const Store={db:null,mode:'local',
+ lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+ lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},
+ lsDel(k){try{localStorage.removeItem(k);}catch(e){}},
+ async init(){
+  for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  try{if(window.claude&&window.claude.use){const db=await withTimeout(window.claude.use('db'),11000);if(db){this.db=db;this.mode='cloud';}}}catch(e){}
+ },
+ async loadAttempts(){
+  const local=this.lsGet('lfm_attempts',[]);
+  if(this.db){try{
+   const snap=await withTimeout(this.db.collection('attempts').orderBy('ts','asc').limit(500).get(),10000);
+   const cloud=snap.docs.map(d=>d.data()).filter(Boolean);const ids=new Set(cloud.map(a=>a.id));
+   const pending=local.filter(a=>!ids.has(a.id));
+   for(const a of pending){try{await this.db.collection('attempts').doc(a.id).set(a);}catch(e){}}
+   return [...cloud,...pending].sort((a,b)=>a.ts-b.ts);
+  }catch(e){this.mode='local-fallback';}}
+  return local;
+ },
+ async saveAttempt(rec){
+  const local=this.lsGet('lfm_attempts',[]);local.push(rec);this.lsSet('lfm_attempts',local.slice(-150));
+  if(this.db){try{await this.db.collection('attempts').doc(rec.id).set(rec);return 'cloud';}catch(e){return 'local';}}
+  return 'local';
+ },
+ async loadSettings(){
+  let s=this.lsGet('lfm_settings',{chapter:6});
+  if(this.db){try{const d=await withTimeout(this.db.doc('settings/main').get(),8000);if(d.exists)s=Object.assign(s,d.data());}catch(e){}}
+  return s;
+ },
+ async saveSettings(s){this.lsSet('lfm_settings',s);if(this.db){try{await this.db.doc('settings/main').set(s);}catch(e){}}}
+};
+
+/* ---------- state ---------- */
+const S={view:'home',settings:{chapter:6},attempts:[],T:null,P:null,result:null,resTab:'overview',zoom:1,loading:true,paused:false};
+const taught=bm=>BM[bm].ch<=S.settings.chapter;
+
+/* ---------- scoring helpers ---------- */
+function parseNum(s){if(s==null)return NaN;s=String(s).replace(/[$,\s]/g,'');if(!/^-?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s);}
+function normTime(s){const m=String(s||'').match(/^\s*(\d{1,2})\s*:\s*(\d{2})/);return m?`${+m[1]}:${m[2]}`:null;}
+function gradeEq(p,r){
+ if(p.kind==='time'){const t=normTime(r);if(t===p.ans)return {ok:true,tags:[]};const tr=(p.traps||[]).find(x=>x[0]===t);return {ok:false,tags:[tr?tr[1]:(t?'computation':'time-base-100')]};}
+ const v=parseNum(r);if(Math.abs(v-p.ans)<1e-6)return {ok:true,tags:[]};const tr=(p.traps||[]).find(x=>Math.abs(x[0]-v)<1e-6);return {ok:false,tags:[tr?tr[1]:'computation']};
+}
+function fracVal(r){if(!r)return NaN;const has=x=>x!=null&&String(x).trim()!=='';const w=has(r.w)?parseNum(r.w):0;
+ if(!has(r.n)&&!has(r.d))return has(r.w)?w:NaN;const n=parseNum(r.n),d=parseNum(r.d);if(isNaN(w)||isNaN(n)||!d)return NaN;return w+n/d;}
+function grade(it,r){
+ switch(it.type){
+  case 'mc':{if(r==null)return {ok:false,tags:['concept']};const o=it.options[r];return {ok:!!o.ok,tags:o.ok?[]:[o.tag||'concept']};}
+  case 'ms':{const sel=new Set(r||[]);const tags=[];let wrongSel=false,missed=false;it.options.forEach((o,i)=>{if(o.ok&&!sel.has(i))missed=true;if(!o.ok&&sel.has(i)){wrongSel=true;tags.push(o.tag||'concept');}});if(missed){tags.push(it.missTag||'concept');if(!wrongSel)tags.push('select-all-incomplete');}return {ok:!missed&&!wrongSel,tags:[...new Set(tags)]};}
+  case 'eq':return gradeEq(it,r);
+  case 'frac':{const v=fracVal(r);if(Math.abs(v-it.ans)<1e-6)return {ok:true,tags:[]};const tr=(it.traps||[]).find(x=>Math.abs(x[0]-v)<1e-6);return {ok:false,tags:[tr?tr[1]:'computation']};}
+  case 'dd':{const tags=[];let ok=true;it.blanks.forEach((b,i)=>{const c=(r||[])[i];if(c!==b.ok){ok=false;tags.push((c!=null&&b.tags[c])||'concept');}});return {ok,tags:[...new Set(tags)]};}
+  case 'match':{const tags=[];let ok=true;it.rows.forEach((row,i)=>{if((r||[])[i]!==row.ok){ok=false;tags.push(row.tag||'concept');}});return {ok,tags:[...new Set(tags)]};}
+  case 'multi':{const res=it.parts.map((p,i)=>gradeEq(p,(r||[])[i]));return {ok:res.every(x=>x.ok),parts:res.map(x=>x.ok),tags:[...new Set(res.flatMap(x=>x.tags))]};}
+ }
+ return {ok:false,tags:['concept']};
+}
+function answered(it,r){
+ const has=x=>x!=null&&String(x).trim()!=='';
+ switch(it.type){case 'mc':return r!=null;case 'ms':return !!(r&&r.length);case 'eq':return has(r);
+  case 'frac':return !!r&&(has(r.n)&&has(r.d)||(has(r.w)&&!has(r.n)&&!has(r.d)));
+  case 'dd':return !!r&&it.blanks.every((_,i)=>r[i]!=null);case 'match':return !!r&&it.rows.every((_,i)=>r[i]!=null);
+  case 'multi':return !!r&&it.parts.every((_,i)=>has(r[i]));}
+ return false;
+}
+function ratText(v){for(let d=1;d<=100;d++){const n=v*d;if(Math.abs(n-Math.round(n))<1e-6){const N=Math.round(n),w=Math.floor(N/d),r=N-w*d;if(d===1)return `${N}`;return w?`${w} ${r}/${d} (= ${N}/${d})`:`${N}/${d}`;}}return String(v);}
+function keyText(it){
+ switch(it.type){case 'mc':return strip(it.options.find(o=>o.ok).h);case 'ms':return it.options.filter(o=>o.ok).map(o=>strip(o.h)).join('; ');
+  case 'eq':return (it.pre||'')+(it.kind==='time'?it.ans:(it.pre==='$'?it.ans.toFixed(2):C(it.ans)))+(it.unit?' '+it.unit:'');
+  case 'frac':return ratText(it.ans)+(it.unit?' '+it.unit:'');case 'dd':return it.blanks.map(b=>strip(b.opts[b.ok])).join(' / ');
+  case 'match':return it.rows.map(r=>`${strip(r.h)}: ${it.cols[r.ok]}`).join('; ');case 'multi':return it.parts.map(p=>`${strip(p.label)} ${p.ans}`).join('; ');}
+}
+function respText(it,r){
+ if(!answered(it,r))return '(blank)';
+ switch(it.type){case 'mc':return strip(it.options[r].h);case 'ms':return r.map(i=>strip(it.options[i].h)).join('; ');case 'eq':return String(r);
+  case 'frac':return `${r.w||''}${r.n?` ${r.n}/${r.d}`:''}`.trim();case 'dd':return it.blanks.map((b,i)=>strip(b.opts[r[i]])).join(' / ');
+  case 'match':return it.rows.map((row,i)=>`${strip(row.h)}: ${it.cols[r[i]]}`).join('; ');case 'multi':return it.parts.map((p,i)=>`${strip(p.label)} ${r[i]}`).join('; ');}
+}
+
+/* ---------- adaptive engine ---------- */
+const GRID=[];for(let t=-3;t<=3.0001;t+=0.1)GRID.push(+t.toFixed(1));
+function pCorrect(th,it){const b=[-0.9,0,0.9][it.lvl-1];const c=it.type==='mc'?0.2:it.type==='dd'?0.25:0.03;return c+(1-c)/(1+Math.exp(-1.7*(th-b)));}
+function estimate(pairs){let post=GRID.map(t=>Math.exp(-t*t/2));pairs.forEach(({item,ok})=>{post=post.map((p,i)=>{const q=pCorrect(GRID[i],item);return p*(ok?q:1-q);});});
+ const s=post.reduce((a,b)=>a+b,0);const mean=post.reduce((a,p,i)=>a+p*GRID[i],0)/s;const sd=Math.sqrt(post.reduce((a,p,i)=>a+p*(GRID[i]-mean)**2,0)/s);return {theta:mean,sd};}
+const toScale=th=>19.69341*th+213.86243;
+const levelOf=sc=>sc<200?1:sc<211?2:sc<221?3:sc<238?4:5;
+
+function newTest(mode){
+ const q=mode==='full'?[13,13,12]:[7,7,6];const n=q[0]+q[1]+q[2];
+ let seq;do{seq=shuf([...Array(q[0]).fill(1),...Array(q[1]).fill(2),...Array(q[2]).fill(3)]);}while(/(1{4}|2{4}|3{4})/.test(seq.join('')));
+ return {id:'test-'+Date.now(),mode,n,seq,items:[],resp:[],marks:[],secs:[],visits:[],changed:[],idx:0,limit:(mode==='full'?80:40)*60,elapsed:0,bmUse:{},fmtUse:{},stems:[],started:Date.now()};
+}
+function nextTestItem(T){
+ const cat=T.seq[T.items.length];
+ const est=estimate(T.items.map((it,i)=>({item:it,ok:grade(it,T.resp[i]).ok})));
+ let L=est.theta<-0.45?1:est.theta>0.45?3:2;if(T.items.length<3)L=2;else if(Math.random()<0.25)L=Math.max(1,Math.min(3,L+(Math.random()<.5?-1:1)));
+ const bms=Object.keys(BM).filter(b=>BM[b].c===cat);const minUse=Math.min(...bms.map(b=>T.bmUse[b]||0));
+ for(const bm of shuf(bms.filter(b=>(T.bmUse[b]||0)===minUse))){
+  const gens=shuf(G.filter(g=>g.bm===bm)).sort((a,b)=>(T.fmtUse[a.fmt]||0)-(T.fmtUse[b.fmt]||0));
+  for(const g of gens){const it=makeItem(g,L);if(it&&!T.stems.includes(it.stem)){T.bmUse[bm]=(T.bmUse[bm]||0)+1;T.fmtUse[g.fmt]=(T.fmtUse[g.fmt]||0)+1;T.stems.push(it.stem);return it;}}
+ }
+ return makeItem(pick(G.filter(g=>g.cat===cat)),L);
+}
+
+/* ---------- item rendering ---------- */
+function keypadHTML(time){const keys=['7','8','9','4','5','6','1','2','3','0','.',time?':':','];return `<div class="keypad">${keys.map(k=>`<button type="button" class="kp" data-act="key" data-k="${k}">${k}</button>`).join('')}<button type="button" class="kp kpw" data-act="key" data-k="BK">⌫ Delete</button></div>`;}
+function renderItem(it,r,o={}){
+ const lock=o.locked?'disabled':'';const key=o.showKey;let stem=it.stem,resp='';
+ if(it.type==='dd'){stem=stem.replace(/\[\[(\d)\]\]/g,(_,i)=>{const b=it.blanks[i],c=(r||[])[i];
+   const cls=key?(c===b.ok?'ddok':'ddbad'):'';return `<select class="dd ${cls}" data-act="dd" data-i="${i}" ${lock}><option value="">Choose…</option>${b.opts.map((x,j)=>`<option value="${j}" ${c===j?'selected':''}>${strip(x)}</option>`).join('')}</select>`;});}
+ if(it.type==='mc')resp=`<div class="opts">${it.options.map((op,i)=>`<button type="button" class="opt ${r===i?'sel':''} ${key&&op.ok?'key':''} ${key&&r===i&&!op.ok?'wrong':''}" data-act="mc" data-i="${i}" ${lock}><span class="bub">${'ABCD'[i]}</span><span class="otext">${op.h}</span></button>`).join('')}</div>`;
+ if(it.type==='ms'){const sel=new Set(r||[]);resp=`<div class="opts">${it.options.map((op,i)=>`<button type="button" class="opt ms ${sel.has(i)?'sel':''} ${key&&op.ok?'key':''} ${key&&sel.has(i)&&!op.ok?'wrong':''}" data-act="ms" data-i="${i}" ${lock}><span class="chk">${sel.has(i)?'✓':''}</span><span class="otext">${op.h}</span></button>`).join('')}</div>`;}
+ if(it.type==='eq')resp=`<div class="eqrow">${it.pre?`<span class="pre">${it.pre}</span>`:''}<input class="eqin" data-act="eq" value="${esc(r||'')}" inputmode="${it.kind==='time'?'text':'decimal'}" autocomplete="off" placeholder="${it.kind==='time'?'h:mm':''}" ${lock}>${it.unit?`<span class="unit">${it.unit}</span>`:''}</div>${o.locked?'':keypadHTML(it.kind==='time')}`;
+ if(it.type==='frac'){const v=r||{};resp=`<div class="eqrow"><div class="fracin">${it.mixed?`<input class="fw" data-act="fw" value="${esc(v.w||'')}" inputmode="numeric" autocomplete="off" aria-label="whole number" ${lock}>`:''}<div class="fstack"><input class="fn" data-act="fn" value="${esc(v.n||'')}" inputmode="numeric" autocomplete="off" aria-label="numerator" ${lock}><div class="fbar"></div><input class="fd" data-act="fd" value="${esc(v.d||'')}" inputmode="numeric" autocomplete="off" aria-label="denominator" ${lock}></div></div>${it.unit?`<span class="unit">${it.unit}</span>`:''}</div><div class="hint">${it.mixed?'Leave the whole-number box empty if there is no whole number. ':''}Type the top number, then the bottom number.</div>${o.locked?'':keypadHTML(false).replace('data-k=","','data-k="," disabled')}`;}
+ if(it.type==='match')resp=`<table class="mtab"><tr><th></th>${it.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${it.rows.map((row,i)=>`<tr><td class="mrow">${row.h}</td>${it.cols.map((c,j)=>{const on=(r||[])[i]===j;return `<td><button type="button" class="mcell ${on?'sel':''} ${key&&row.ok===j?'key':''} ${key&&on&&row.ok!==j?'wrong':''}" data-act="match" data-i="${i}" data-j="${j}" aria-label="${c}" ${lock}>${on?'✓':''}</button></td>`;}).join('')}</tr>`).join('')}</table>`;
+ if(it.type==='multi')resp=`${it.parts.map((p,i)=>`<div class="part"><div class="plabel">${p.label}</div><div class="eqrow"><input class="eqin" data-act="part" data-i="${i}" value="${esc((r||[])[i]||'')}" inputmode="decimal" autocomplete="off" ${lock}></div></div>`).join('')}${o.locked?'':keypadHTML(false)}`;
+ return `<div class="item"><div class="stem">${stem}</div>${it.fig?`<div class="figwrap">${it.fig}</div>`:''}<div class="resp">${resp}</div></div>`;
+}
+function mountItem(el,it,get,set,onChange,o={}){
+ el.innerHTML=renderItem(it,get(),o);if(o.locked)return;
+ let lastInput=el.querySelector('input');
+ el.onfocusin=e=>{if(e.target.tagName==='INPUT')lastInput=e.target;};
+ const rerender=()=>{mountItem(el,it,get,set,onChange,o);onChange();};
+ el.onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='mc'){set(i);rerender();}
+  else if(a==='ms'){const s=new Set(get()||[]);s.has(i)?s.delete(i):s.add(i);set([...s].sort((x,y)=>x-y));rerender();}
+  else if(a==='match'){const r=(get()||[]).slice();r[i]=+b.dataset.j;set(r);rerender();}
+  else if(a==='key'){if(!lastInput)return;const k=b.dataset.k;if(k==='BK')lastInput.value=lastInput.value.slice(0,-1);else lastInput.value+=k;lastInput.dispatchEvent(new Event('input',{bubbles:true}));lastInput.focus();}
+ };
+ el.oninput=e=>{const t=e.target,a=t.dataset.act;if(!a)return;
+  if(a==='eq')set(t.value);
+  else if(a==='fw'||a==='fn'||a==='fd'){const r=Object.assign({},get()||{});r[a.slice(1)]=t.value.replace(/[^0-9]/g,'');if(t.value!==r[a.slice(1)])t.value=r[a.slice(1)];set(r);}
+  else if(a==='part'){const r=(get()||[]).slice();r[+t.dataset.i]=t.value;set(r);}
+  onChange();};
+ el.onchange=e=>{const t=e.target;if(t.dataset.act==='dd'){const r=(get()||[]).slice();r[+t.dataset.i]=t.value===''?null:+t.value;set(r);onChange();}};
+}
+
+/* ---------- views ---------- */
+function render(){
+ document.documentElement.style.setProperty('--zoom',S.zoom);
+ const v=S.view,app=$('#app');
+ if(v==='home')app.innerHTML=homeView();
+ else if(v==='test')return testView();
+ else if(v==='review')app.innerHTML=reviewView();
+ else if(v==='results')app.innerHTML=resultsView();
+ else if(v==='psetup')app.innerHTML=practiceSetupView();
+ else if(v==='practice')return practiceView();
+ else if(v==='pdone')app.innerHTML=practiceDoneView();
+ else if(v==='progress')app.innerHTML=progressView();
+ window.scrollTo(0,0);
+}
+function header(title,back=true){return `<header class="hdr">${back?`<button class="ghost" data-act="home">← Home</button>`:'<span></span>'}<h1>${title}</h1><span class="store ${Store.mode==='cloud'?'ok':''}">${Store.mode==='cloud'?'● Saving to your account':'● Saving on this device'}</span></header>`;}
+
+function homeView(){
+ const tests=S.attempts.filter(a=>a.kind==='test');const last=tests[tests.length-1];const cur=Store.lsGet('lfm_current',null);
+ const m=mastery(S.attempts);const counts={strong:0,dev:0,prio:0};Object.values(m).forEach(x=>{if(x.st==='strong')counts.strong++;else if(x.st==='dev'||x.st==='one-miss')counts.dev++;if(x.st==='prio')counts.prio++;});
+ return `${header('Lina\'s FAST Math Practice',false)}
+ <main class="home">
+  <section class="hero"><div><div class="eyebrow">Grade 4 · B.E.S.T. Math · PM2 window opens Nov 30</div><h2>Practice like the real test.<br>Find the weak spots. Fix them.</h2>
+   <p>Every test is new: questions are built fresh each time across all 39 Grade 4 benchmarks, with the same question types as FAST (type-in answers, select-all, drop-downs, two-part). No calculator, reference sheet included.</p></div></section>
+  ${cur&&cur.items&&cur.items.length?`<div class="resume"><div><b>Test in progress</b> · question ${cur.idx+1} of ${cur.n} · ${fmtClock(cur.elapsed)} used</div><div><button class="primary" data-act="resume">Resume test</button> <button class="ghost" data-act="discard">Discard</button></div></div>`:''}
+  <div class="cards">
+   <div class="card big"><div class="tag c1">Full practice test</div><h3>38 questions · 80 minutes</h3><p>Same length and timing as FAST PM2. Adaptive: questions get harder or easier based on her answers. Graded at the end.</p><button class="primary" data-act="start" data-mode="full">Start full test</button></div>
+   <div class="card"><div class="tag c2">Short test</div><h3>20 questions · 40 minutes</h3><p>Same mix, half the length. Good for a weeknight.</p><button class="secondary" data-act="start" data-mode="short">Start short test</button></div>
+   <div class="card"><div class="tag c3">Targeted practice</div><h3>Work on weak spots</h3><p>${last?'Built from her last results: the benchmarks and question formats she missed, with instant feedback.':'Pick any benchmark or question format. After a test, this will target her misses automatically.'}</p><button class="secondary" data-act="psetup">Start practice</button></div>
+  </div>
+  <div class="statrow">
+   <div class="stat" data-act="progress"><div class="sn">${tests.length}</div><div class="sl">tests taken</div></div>
+   <div class="stat" data-act="progress"><div class="sn">${last?Math.round(last.pct)+'%':'—'}</div><div class="sl">last test score</div></div>
+   <div class="stat" data-act="progress"><div class="sn g">${counts.strong}</div><div class="sl">benchmarks strong</div></div>
+   <div class="stat" data-act="progress"><div class="sn r">${counts.prio}</div><div class="sl">priority benchmarks</div></div>
+   <button class="secondary" data-act="progress">Progress & history →</button>
+  </div>
+  ${last?`<button class="link" data-act="openlast">View last test results (${fmtDate(last.ts)})</button>`:''}
+  <div class="settings">Lina's class is on <b>Chapter</b> <select data-act="chapter">${Array.from({length:13},(_,i)=>`<option value="${i+1}" ${S.settings.chapter===i+1?'selected':''}>${i+1}</option>`).join('')}</select> of Big Ideas Math. Benchmarks from later chapters are labeled "not yet taught" in reports, so misses there are previews, not alarms.</div>
+ </main>`;
+}
+
+/* ----- test ----- */
+let timerH=null;
+function startTimer(){clearInterval(timerH);timerH=setInterval(()=>{if(S.view!=='test'||S.paused||!S.T)return;const T=S.T;T.elapsed++;T.secs[T.idx]=(T.secs[T.idx]||0)+1;const el=$('#timer');if(el){const left=T.limit-T.elapsed;el.textContent=left>=0?fmtClock(left)+' left':'+'+fmtClock(-left)+' over';el.className='timer'+(left<300&&left>=0?' warn':left<0?' over':'');}if(T.elapsed%5===0)saveCurrent();},1000);}
+function saveCurrent(){if(S.T)Store.lsSet('lfm_current',S.T);}
+function testView(){
+ const T=S.T,it=T.items[T.idx],app=$('#app');const last=T.idx===T.n-1;
+ T.visits[T.idx]=(T.visits[T.idx]||0);
+ app.innerHTML=`<div class="tshell">
+ <div class="tbar"><div class="tl"><button class="qnav" data-act="summary">Question ${T.idx+1} of ${T.n} ▾</button>${T.marks[T.idx]?'<span class="flag">Marked</span>':''}</div>
+  <div class="tm"><span id="timer" class="timer">${fmtClock(T.limit-T.elapsed)} left</span></div>
+  <div class="tr"><button data-act="ref">Reference Sheet</button><button data-act="zoomout" aria-label="Zoom out">A−</button><button data-act="zoomin" aria-label="Zoom in">A+</button><button data-act="mark" class="${T.marks[T.idx]?'on':''}">${T.marks[T.idx]?'Unmark':'Mark for Review'}</button><button data-act="pause">Pause</button></div></div>
+ <div id="sumdrop" class="sumdrop hidden">${T.items.map((x,i)=>`<button data-act="jump" data-i="${i}" class="${i===T.idx?'cur':''}">${i+1}${T.marks[i]?' ⚑':''}${answered(x,T.resp[i])?'':' (blank)'}</button>`).join('')}</div>
+ <div class="tbody"><div class="qnum">${T.idx+1}</div><div class="qcard" id="qcard"></div></div>
+ <div class="tfoot"><button data-act="back" ${T.idx===0?'disabled':''}>◀ Back</button><div class="prog"><div style="width:${Math.round(100*T.items.length/T.n)}%"></div></div><button id="nextbtn" data-act="next" class="primary" ${answered(it,T.resp[T.idx])?'':'disabled'}>${last?'Review & Submit':'Next ▶'}</button></div>
+ ${S.paused?`<div class="pause"><div><h2>Paused</h2><p>The question is hidden while paused.</p><button class="primary" data-act="unpause">Resume</button></div></div>`:''}
+ </div>`;
+ const firstAns=answered(it,T.resp[T.idx]);
+ mountItem($('#qcard'),it,()=>T.resp[T.idx],r=>{if(T.visits[T.idx]>0&&answered(it,T.resp[T.idx]))T.changed[T.idx]=true;T.resp[T.idx]=r;},()=>{const b=$('#nextbtn');if(b)b.disabled=!answered(it,T.resp[T.idx]);});
+}
+function testNext(){const T=S.T;T.visits[T.idx]=(T.visits[T.idx]||0)+1;
+ if(T.idx===T.n-1){S.view='review';saveCurrent();return render();}
+ if(T.idx===T.items.length-1){const it=nextTestItem(T);T.items.push(it);}
+ T.idx++;saveCurrent();render();}
+function reviewView(){const T=S.T;const nAns=T.items.filter((it,i)=>answered(it,T.resp[i])).length;const nMark=T.marks.filter(Boolean).length;
+ return `${header('Review your answers',false)}<main class="narrow"><p>You can go back to any question before you submit. Questions marked for review have a flag.</p>
+ <div class="revgrid">${T.items.map((it,i)=>`<button data-act="jump" data-i="${i}" class="rv ${answered(it,T.resp[i])?'':'blank'} ${T.marks[i]?'marked':''}">${i+1}${T.marks[i]?'<span>⚑</span>':''}</button>`).join('')}</div>
+ <p class="muted">${nAns} of ${T.n} answered · ${nMark} marked · time used ${fmtClock(T.elapsed)}</p>
+ <div class="row"><button class="secondary" data-act="jump" data-i="${T.n-1}">◀ Back to questions</button><button class="primary" data-act="submitask">Submit test</button></div>
+ <div id="confirm" class="modal hidden"><div class="mbox"><h3>Submit the test?</h3><p>${nMark?`You still have ${nMark} question${nMark>1?'s':''} marked for review. `:''}After you submit, answers cannot be changed.</p><div class="row"><button class="secondary" data-act="closeconfirm">Go back</button><button class="primary" data-act="submit">Yes, submit</button></div></div></div></main>`;}
+
+async function finalizeTest(){
+ const T=S.T;clearInterval(timerH);
+ const rows=T.items.map((it,i)=>{const g=grade(it,T.resp[i]);return {i:i+1,bm:it.bm,cat:it.cat,type:it.type,lvl:it.lvl,gen:it.gen,ok:g.ok,tags:g.tags,secs:T.secs[i]||0,marked:!!T.marks[i],changed:!!T.changed[i],q:strip(it.stem).slice(0,260),key:keyText(it),ans:respText(it,T.resp[i])};});
+ const est=estimate(T.items.map((it,i)=>({item:it,ok:rows[i].ok})));
+ const correct=rows.filter(r=>r.ok).length;const cats={};[1,2,3].forEach(c=>{const rs=rows.filter(r=>r.cat===c);cats[c]={c:rs.filter(r=>r.ok).length,n:rs.length};});
+ const rec={id:T.id,kind:'test',mode:T.mode,ts:Date.now(),n:T.n,correct,pct:100*correct/T.n,elapsed:T.elapsed,limit:T.limit,cats,theta:+est.theta.toFixed(3),sd:+est.sd.toFixed(3),chapter:S.settings.chapter,items:rows};
+ S.result={rec,items:T.items,resp:T.resp};S.attempts.push(rec);S.T=null;Store.lsDel('lfm_current');S.resTab='overview';S.view='results';render();
+ const where=await Store.saveAttempt(rec);rec.saved=where;
+}
+
+/* ----- analysis ----- */
+function mastery(attempts){const m={};for(const a of attempts)for(const r of (a.items||[]))(m[r.bm]=m[r.bm]||[]).push(r.ok);
+ const out={};for(const bm of Object.keys(BM)){const arr=(m[bm]||[]).slice(-8),n=arr.length,c=arr.filter(Boolean).length;let st;
+  if(n===0)st='none';else if(n===1)st=c?'one-hit':'one-miss';else if(n>=3&&c/n>=0.8)st='strong';else if(c/n>=0.5)st='dev';else st='prio';out[bm]={n,c,st};}return out;}
+const ST_LABEL={none:'Not tested yet','one-hit':'1 right (needs more evidence)','one-miss':'1 miss (watch)',strong:'Strong',dev:'Developing',prio:'Priority'};
+function analyze(rec){
+ const rows=rec.items;const tagMap={};rows.forEach(r=>{if(!r.ok)r.tags.forEach(t=>{(tagMap[t]=tagMap[t]||[]).push(r.i);});});
+ const tags=Object.entries(tagMap).sort((a,b)=>b[1].length-a[1].length);
+ const fm={};rows.forEach(r=>{fm[r.type]=fm[r.type]||{c:0,n:0};fm[r.type].n++;if(r.ok)fm[r.type].c++;});
+ const bmRows={};rows.forEach(r=>{(bmRows[r.bm]=bmRows[r.bm]||[]).push(r);});
+ const missed=Object.entries(bmRows).filter(([b,rs])=>rs.some(r=>!r.ok)).map(([b,rs])=>({bm:b,rs,taught:taught(b)}));
+ const rushed=rows.filter(r=>!r.ok&&r.secs<20).length;const slow=rows.filter(r=>r.secs>240).length;
+ const changedWrong=rows.filter(r=>r.changed&&!r.ok).length;
+ return {tags,fm,bmRows,missed,rushed,slow,changedWrong};
+}
+function weakSpots(){
+ const tests=S.attempts.filter(a=>a.kind==='test');const last=tests[tests.length-1];const m=mastery(S.attempts);const score={};
+ Object.keys(BM).forEach(bm=>{let s=0;if(last)last.items.filter(r=>r.bm===bm&&!r.ok).forEach(()=>s+=3);const st=m[bm].st;if(st==='prio')s+=2;if(st==='dev'||st==='one-miss')s+=1;if(s>0&&taught(bm))s+=2;score[bm]=s;});
+ let list=Object.keys(score).filter(b=>score[b]>0).sort((a,b)=>score[b]-score[a]||(taught(b)-taught(a)));
+ return list;
+}
+function weakFormats(){const tests=S.attempts.filter(a=>a.kind==='test');const last=tests[tests.length-1];if(!last)return [];const fm={};last.items.forEach(r=>{fm[r.type]=fm[r.type]||{c:0,n:0};fm[r.type].n++;if(r.ok)fm[r.type].c++;});return Object.entries(fm).filter(([t,v])=>v.n>=2&&v.c/v.n<0.6).map(([t])=>t);}
+
+/* ----- results ----- */
+function resultsView(){
+ const {rec}=S.result;const A=analyze(rec);
+ const tabs=[['overview','Overview'],['bench','Benchmarks'],['patterns','Mistake patterns'],['formats','Question formats'],['items','Review every question']];
+ let body='';
+ if(S.resTab==='overview'){
+  const prioT=A.missed.filter(x=>x.taught),prioN=A.missed.filter(x=>!x.taught);
+  const topTag=A.tags[0];const weakF=Object.entries(A.fm).filter(([t,v])=>v.n>=2&&v.c/v.n<0.6);
+  body=`<div class="scorehead"><div class="bigscore"><div class="pct">${Math.round(rec.pct)}%</div><div>${rec.correct} of ${rec.n} correct</div><div class="muted">${fmtClock(rec.elapsed)} used of ${fmtClock(rec.limit)}</div></div>
+   <div class="catbars">${[1,2,3].map(c=>{const x=rec.cats[c];const p=x.n?Math.round(100*x.c/x.n):0;return `<div class="cb"><div class="cbl"><span class="dot c${c}"></span>${CATS[c]}</div><div class="cbt"><div class="cbf c${c}" style="width:${p}%"></div></div><div class="cbn">${x.c}/${x.n}</div></div>`;}).join('')}</div>
+   <div class="band"><div class="muted">Hardest questions (level 3)</div><div class="lvl">${(()=>{const h=rec.items.filter(r=>r.lvl===3);return h.length?h.filter(r=>r.ok).length+' of '+h.length:'none served';})()}</div><div class="tiny">The test adapts: more right answers bring harder questions. This is practice data, not a FAST scale score.</div></div></div>
+   <h3>What to work on</h3><ul class="takeaways">
+   ${prioT.length?`<li><b>Taught, still missing (fix first):</b> ${prioT.map(x=>`<span class="chip">${x.bm}</span> ${BM[x.bm].n}`).join('; ')}.</li>`:'<li><b>No misses on benchmarks already taught in class.</b> Strong sign.</li>'}
+   ${prioN.length?`<li><b>Not yet taught (preview only):</b> ${prioN.map(x=>`<span class="chip ghost">${x.bm}</span>`).join(' ')}. Expected at this point in the year. FAST still tests them.</li>`:''}
+   ${topTag?`<li><b>Most common mistake:</b> ${TAGS[topTag[0]][0]} (${topTag[1].length}×, questions ${topTag[1].join(', ')}). Tip for Lina: <i>${TAGS[topTag[0]][1]}</i></li>`:''}
+   ${weakF.length?`<li><b>Format to practice:</b> ${weakF.map(([t,v])=>`${TYPE_NAME[t]} (${v.c}/${v.n})`).join(', ')}.</li>`:''}
+   ${A.rushed?`<li><b>Speed:</b> ${A.rushed} wrong answer${A.rushed>1?'s were':' was'} given in under 20 seconds. Likely rushing, not a skill gap.</li>`:''}
+   ${A.changedWrong?`<li><b>Second-guessing:</b> she changed ${A.changedWrong} answer${A.changedWrong>1?'s':''} on review and ended up wrong.</li>`:''}
+   </ul>
+   <div class="row"><button class="primary" data-act="practiceauto">Practice her weak spots now</button><button class="secondary" data-act="copysum">Copy coach summary</button><button class="ghost" data-act="home">Home</button></div>
+   <div id="copied" class="muted"></div>`;
+ }
+ if(S.resTab==='bench'){const m=mastery(S.attempts);
+  body=[1,2,3].map(c=>`<h3><span class="dot c${c}"></span>${CATS[c]}</h3><table class="btab"><tr><th>Benchmark</th><th>This test</th><th>All-time status</th><th>Class</th></tr>${Object.keys(BM).filter(b=>BM[b].c===c).map(b=>{const rs=A.bmRows[b]||[];return `<tr><td><b>MA.4.${b}</b><br><span class="muted">${BM[b].n}</span></td><td>${rs.length?rs.map(r=>`<span class="mk ${r.ok?'y':'n'}" title="Q${r.i}">${r.ok?'✓':'✗'} Q${r.i}</span>`).join(' '):'<span class="muted">not on this test</span>'}</td><td><span class="st ${m[b].st}">${ST_LABEL[m[b].st]}</span>${m[b].n?` <span class="muted">(${m[b].c}/${m[b].n})</span>`:''}</td><td>${BM[b].ch===0?'Grade 3':taught(b)?'Taught':'<span class="muted">Ch. '+BM[b].ch+' (not yet)</span>'}</td></tr>`;}).join('')}</table>`).join('')+`<p class="tiny">FAST does not test every benchmark on every form. A benchmark with one question is a hint, not a verdict. Status combines all tests and practice (last 8 answers).</p>`;}
+ if(S.resTab==='patterns'){
+  body=A.tags.length?`<p>Each wrong answer is matched to the specific mistake it shows (for example, choosing the answer you get by adding denominators). Patterns that repeat across questions are the ones to fix.</p><table class="btab"><tr><th>Mistake</th><th>Times</th><th>Questions</th><th>What to tell Lina</th></tr>${A.tags.map(([t,qs])=>`<tr><td><b>${TAGS[t][0]}</b></td><td>${qs.length}</td><td>${qs.map(q=>'Q'+q).join(', ')}</td><td><i>${TAGS[t][1]}</i></td></tr>`).join('')}</table>`:'<p>No mistakes. Every answer was correct.</p>';}
+ if(S.resTab==='formats'){
+  body=`<p>FAST mixes several answer formats. A low score on one format can mean the format itself is tripping her up (for example, "select all" needs every right answer and no wrong ones to get credit).</p><table class="btab"><tr><th>Format</th><th>Correct</th><th></th></tr>${Object.entries(A.fm).map(([t,v])=>`<tr><td>${TYPE_NAME[t]}</td><td>${v.c} / ${v.n}</td><td><div class="cbt sm"><div class="cbf ${v.c/v.n<0.6?'bad':'c1'}" style="width:${Math.round(100*v.c/v.n)}%"></div></div></td></tr>`).join('')}</table><h3>Time per question</h3><div class="timeline">${rec.items.map(r=>`<div class="tb ${r.ok?'y':'n'}" style="height:${Math.min(100,8+r.secs/3)}px" title="Q${r.i}: ${fmtClock(r.secs)}"><span>${r.i}</span></div>`).join('')}</div><p class="tiny">Bar height = time spent. Green = correct, red = wrong. Average ${fmtClock(rec.elapsed/rec.n)} per question; FAST pace is about 2 minutes.</p>`;}
+ if(S.resTab==='items'){
+  const {items,resp}=S.result;
+  body=items?items.map((it,i)=>{const r=rec.items[i];return `<div class="ritem ${r.ok?'y':'n'}"><div class="rhead"><b>Q${i+1}</b> <span class="chip">${it.bm}</span> <span class="muted">${TYPE_NAME[it.type]} · level ${it.lvl} · ${fmtClock(r.secs)}</span> <span class="res ${r.ok?'y':'n'}">${r.ok?'Correct':'Incorrect'}</span></div>${renderItem(it,resp[i],{locked:true,showKey:true})}<div class="ans"><div><b>Her answer:</b> ${esc(r.ans)}</div><div><b>Correct answer:</b> ${esc(r.key)}</div>${!r.ok&&r.tags.length?`<div><b>Likely mistake:</b> ${r.tags.map(t=>TAGS[t][0]).join('; ')}</div>`:''}<div class="ex">${it.ex}</div></div></div>`;}).join(''):
+   rec.items.map(r=>`<div class="ritem ${r.ok?'y':'n'}"><div class="rhead"><b>Q${r.i}</b> <span class="chip">${r.bm}</span> <span class="res ${r.ok?'y':'n'}">${r.ok?'Correct':'Incorrect'}</span></div><p>${esc(r.q)}</p><div class="ans"><div><b>Her answer:</b> ${esc(r.ans)}</div><div><b>Correct:</b> ${esc(r.key)}</div></div></div>`).join('');}
+ return `${header('Test results · '+fmtDate(rec.ts))}<main><nav class="tabs">${tabs.map(([k,l])=>`<button data-act="restab" data-k="${k}" class="${S.resTab===k?'on':''}">${l}</button>`).join('')}</nav><div class="tabbody">${body}</div></main>`;
+}
+function coachSummary(rec){
+ const A=analyze(rec);const L=[];
+ L.push(`Lina - FAST-style Grade 4 math practice test (${rec.mode==='full'?'full, 38 items':'short, 20 items'}) - ${fmtDate(rec.ts)}`);
+ L.push(`Score: ${rec.correct}/${rec.n} (${Math.round(rec.pct)}%). Time: ${fmtClock(rec.elapsed)} of ${fmtClock(rec.limit)}. Class chapter: ${rec.chapter}.`);
+ L.push('By category: '+[1,2,3].map(c=>`${CATSHORT[c]} ${rec.cats[c].c}/${rec.cats[c].n}`).join(', '));
+ L.push(`Level-3 (hardest) items: ${rec.items.filter(r=>r.lvl===3&&r.ok).length}/${rec.items.filter(r=>r.lvl===3).length}. Practice ability estimate ${rec.theta} (uncalibrated).`);
+ L.push('Missed benchmarks: '+(A.missed.map(x=>`${x.bm}${x.taught?'':' (not yet taught)'} [${x.rs.map(r=>(r.ok?'+':'-')+'Q'+r.i+' L'+r.lvl+' '+r.type).join(' ')}]`).join('; ')||'none'));
+ L.push('Mistake patterns: '+(A.tags.map(([t,q])=>`${TAGS[t][0]} x${q.length} (Q${q.join(',Q')})`).join('; ')||'none'));
+ L.push('Formats: '+Object.entries(A.fm).map(([t,v])=>`${TYPE_NAME[t]} ${v.c}/${v.n}`).join(', '));
+ L.push(`Behavior: ${A.rushed} wrong answers under 20 s; ${A.slow} questions over 4 min; ${A.changedWrong} changed-then-wrong.`);
+ L.push('Item log:');rec.items.forEach(r=>L.push(`Q${r.i} ${r.bm} L${r.lvl} ${r.type} ${r.ok?'RIGHT':'WRONG'} ${r.secs}s | ${r.q} | her: ${r.ans} | key: ${r.key}${r.ok?'':' | '+r.tags.join(',')}`));
+ return L.join('\n');
+}
+
+/* ----- practice ----- */
+function practiceSetupView(){
+ const ws=weakSpots(),wf=weakFormats();const auto=ws.slice(0,3);
+ return `${header('Targeted practice')}<main class="narrow">
+ <div class="card"><h3>Recommended: her weak spots</h3>${auto.length?`<p>${auto.map(b=>`<span class="chip">${b}</span> ${BM[b].n}${taught(b)?'':' <span class="muted">(not yet taught)</span>'}`).join('<br>')}</p>${wf.length?`<p class="muted">Also mixing in her weakest format: ${wf.map(t=>TYPE_NAME[t]).join(', ')}.</p>`:''}<button class="primary" data-act="pstart" data-k="auto">Start 12 questions</button>`:`<p class="muted">Take a test first and this will pick her misses automatically. Or choose below.</p>`}</div>
+ <div class="card"><h3>Choose a benchmark</h3><select id="pbm">${[1,2,3].map(c=>`<optgroup label="${CATS[c]}">${Object.keys(BM).filter(b=>BM[b].c===c).map(b=>`<option value="${b}">${b} · ${BM[b].n}${taught(b)?'':' (not yet taught)'}</option>`).join('')}</optgroup>`).join('')}</select>
+ <div class="row"><label>Questions <select id="plen"><option>8</option><option selected>12</option><option>20</option></select></label><button class="secondary" data-act="pstart" data-k="bm">Start</button></div></div>
+ <div class="card"><h3>Practice a question format</h3><p class="muted">Uses benchmarks already taught in class.</p><select id="pfmt">${Object.entries(TYPE_NAME).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select> <button class="secondary" data-act="pstart" data-k="fmt">Start 10</button></div>
+ </main>`;
+}
+function startPractice(kind){
+ let focus=[],fmt=null,n=12;
+ if(kind==='auto'){focus=weakSpots().slice(0,3);const wf=weakFormats();fmt=wf[0]||null;if(!focus.length)focus=Object.keys(BM).filter(taught).slice(0,3);}
+ else if(kind==='bm'){focus=[$('#pbm').value];n=+$('#plen').value;}
+ else{fmt=$('#pfmt').value;n=10;focus=[...new Set(G.filter(g=>g.fmt===fmt&&taught(g.bm)).map(g=>g.bm))];if(!focus.length)focus=[...new Set(G.filter(g=>g.fmt===fmt).map(g=>g.bm))];}
+ const tests=S.attempts.filter(a=>a.kind==='test');const last=tests[tests.length-1];const levels={};
+ focus.forEach(b=>{const miss=last?last.items.filter(r=>r.bm===b&&!r.ok):[];levels[b]=miss.length?Math.min(...miss.map(r=>r.lvl)):2;});
+ S.P={id:'practice-'+Date.now(),kind,focus,fmt,n,levels,streak:{},wrongRun:{},k:0,items:[],resp:[],rows:[],checked:false,cur:null,ts:Date.now(),secs:0};
+ nextPracticeItem();S.view='practice';render();
+}
+function nextPracticeItem(sameGen){
+ const P=S.P;let it=null;
+ if(sameGen){const g=G.find(x=>x.id===sameGen.gen);it=makeItem(g,sameGen.lvl);}
+ else{const bm=P.focus[P.k%P.focus.length];let gens=G.filter(g=>g.bm===bm);if(P.fmt){const f=gens.filter(g=>g.fmt===P.fmt);if(f.length&&(P.kind==='fmt'||Math.random()<.5))gens=f;}
+  if(P.kind==='fmt'){gens=G.filter(g=>g.fmt===P.fmt&&P.focus.includes(g.bm));}
+  const g=pick(gens);it=makeItem(g,P.kind==='fmt'?2:P.levels[g.bm]||2);}
+ P.cur=it;P.curResp=undefined;P.checked=false;P.start=Date.now();
+}
+function practiceView(){
+ const P=S.P,it=P.cur,app=$('#app');const g=P.checked?grade(it,P.curResp):null;
+ app.innerHTML=`${header('Practice · '+(P.kind==='fmt'?TYPE_NAME[P.fmt]:P.focus.join(', ')))}
+ <main class="narrow"><div class="pbar"><span>Question ${P.k+1} of ${P.n}</span><span class="chip">${it.bm}</span><span class="muted">${BM[it.bm].n} · level ${it.lvl}</span><span class="dots">${P.rows.map(r=>`<i class="${r.ok?'y':'n'}"></i>`).join('')}</span></div>
+ <div class="qcard practice" id="qcard"></div>
+ ${g?`<div class="fb ${g.ok?'y':'n'}"><div class="fbh">${g.ok?'✓ Correct!':'Not quite.'}</div>${g.ok?'':`<div><b>Correct answer:</b> ${esc(keyText(it))}</div>`}<div class="ex">${it.ex}</div>${!g.ok&&g.tags[0]&&TAGS[g.tags[0]]?`<div class="tip"><b>Tip:</b> ${TAGS[g.tags[0]][1]}</div>`:''}</div>`:''}
+ <div class="row">${!P.checked?`<button id="chk" class="primary" data-act="pcheck" ${answered(it,P.curResp)?'':'disabled'}>Check answer</button>`:`${!g.ok&&P.k<P.n-1?'<button class="secondary" data-act="psimilar">Try a similar one</button>':''}<button class="primary" data-act="pnext">${P.k>=P.n-1?'Finish':'Next question'}</button>`}<button class="ghost" data-act="pend">End practice</button></div></main>`;
+ mountItem($('#qcard'),it,()=>P.curResp,r=>{P.curResp=r;},()=>{const b=$('#chk');if(b)b.disabled=!answered(it,P.curResp);},{locked:P.checked,showKey:P.checked});
+}
+function practiceCheck(){const P=S.P,it=P.cur;const g=grade(it,P.curResp);P.checked=true;const secs=Math.round((Date.now()-P.start)/1000);P.secs+=secs;
+ P.rows.push({i:P.rows.length+1,bm:it.bm,cat:it.cat,type:it.type,lvl:it.lvl,gen:it.gen,ok:g.ok,tags:g.tags,secs,q:strip(it.stem).slice(0,200),key:keyText(it),ans:respText(it,P.curResp)});
+ const b=it.bm;if(g.ok){P.streak[b]=(P.streak[b]||0)+1;P.wrongRun[b]=0;if(P.streak[b]>=2&&(P.levels[b]||2)<3){P.levels[b]=(P.levels[b]||2)+1;P.streak[b]=0;}}
+ else{P.streak[b]=0;P.wrongRun[b]=(P.wrongRun[b]||0)+1;if(P.wrongRun[b]>=2&&(P.levels[b]||2)>1){P.levels[b]--;P.wrongRun[b]=0;}}
+ render();}
+async function finishPractice(){const P=S.P;if(!P.rows.length){S.view='home';S.P=null;return render();}
+ const c=P.rows.filter(r=>r.ok).length;const rec={id:P.id,kind:'practice',ts:Date.now(),n:P.rows.length,correct:c,pct:100*c/P.rows.length,focus:P.focus,fmt:P.fmt,elapsed:P.secs,items:P.rows};
+ S.attempts.push(rec);S.pdone=rec;S.view='pdone';render();await Store.saveAttempt(rec);}
+function practiceDoneView(){const rec=S.pdone;const by={};rec.items.forEach(r=>{by[r.bm]=by[r.bm]||{c:0,n:0,lv:0};by[r.bm].n++;if(r.ok)by[r.bm].c++;by[r.bm].lv=Math.max(by[r.bm].lv,r.ok?r.lvl:0);});
+ return `${header('Practice complete')}<main class="narrow"><div class="bigscore center"><div class="pct">${rec.correct}/${rec.n}</div><div>correct</div></div>
+ <table class="btab"><tr><th>Benchmark</th><th>Correct</th><th>Highest level solved</th></tr>${Object.entries(by).map(([b,v])=>`<tr><td><b>${b}</b> <span class="muted">${BM[b].n}</span></td><td>${v.c}/${v.n}</td><td>${v.lv?'Level '+v.lv:'—'}</td></tr>`).join('')}</table>
+ <div class="row"><button class="primary" data-act="psetup">Practice more</button><button class="secondary" data-act="progress">See progress</button><button class="ghost" data-act="home">Home</button></div></main>`;}
+
+/* ----- progress ----- */
+function progressView(){
+ const m=mastery(S.attempts);const tests=S.attempts.filter(a=>a.kind==='test');
+ const chart=tests.length>=2?(()=>{const W=560,H=160,px=i=>40+i*(W-60)/(tests.length-1),py=p=>H-20-(p/100)*(H-40);return `<svg viewBox="0 0 ${W} ${H}" class="trend">${[0,50,100].map(p=>`<line x1="40" x2="${W-20}" y1="${py(p)}" y2="${py(p)}" stroke="#e3e7ee"/><text x="34" y="${py(p)+4}" text-anchor="end" font-size="11" fill="#5b6475">${p}%</text>`).join('')}<polyline fill="none" stroke="#2457c5" stroke-width="2.5" points="${tests.map((t,i)=>`${px(i)},${py(t.pct)}`).join(' ')}"/>${tests.map((t,i)=>`<circle cx="${px(i)}" cy="${py(t.pct)}" r="4" fill="#2457c5"/><text x="${px(i)}" y="${H-4}" text-anchor="middle" font-size="10" fill="#5b6475">${new Date(t.ts).toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</text>`).join('')}</svg>`;})():'<p class="muted">The score trend appears after two tests.</p>';
+ return `${header('Progress & history')}<main>
+ <h3>Benchmark status</h3><div class="legend">${['strong','dev','one-miss','prio','one-hit','none'].map(s=>`<span class="st ${s}">${ST_LABEL[s]}</span>`).join(' ')}</div>
+ ${[1,2,3].map(c=>`<h4><span class="dot c${c}"></span>${CATS[c]}</h4><div class="tiles">${Object.keys(BM).filter(b=>BM[b].c===c).map(b=>`<div class="tile ${m[b].st}"><div class="tc">${b}${taught(b)?'':' <span class="nt">not yet taught</span>'}</div><div class="tn">${BM[b].n}</div><div class="tx">${m[b].n?`${m[b].c}/${m[b].n} recent`:'no data'}</div></div>`).join('')}</div>`).join('')}
+ <h3>Test scores</h3>${chart}
+ <div class="row"><button class="secondary" data-act="exportall">Copy all results (to paste into Claude)</button><span id="expmsg" class="muted"></span></div>
+ <h3>History</h3>${S.attempts.length?`<table class="btab"><tr><th>Date</th><th>Type</th><th>Score</th><th>Details</th><th></th></tr>${S.attempts.slice().reverse().map(a=>`<tr><td>${fmtDate(a.ts)}</td><td>${a.kind==='test'?(a.mode==='full'?'Full test':'Short test'):'Practice'}</td><td>${a.correct}/${a.n} (${Math.round(a.pct)}%)</td><td class="muted">${a.kind==='test'?[1,2,3].map(c=>`${CATSHORT[c]} ${a.cats[c].c}/${a.cats[c].n}`).join(' · '):(a.fmt&&!a.focus?.length?TYPE_NAME[a.fmt]:(a.focus||[]).join(', '))}</td><td>${a.kind==='test'?`<button class="link" data-act="openrec" data-id="${a.id}">Open</button>`:''}</td></tr>`).join('')}</table>`:'<p class="muted">No tests yet.</p>'}
+ </main>`;
+}
+
+/* ----- reference sheet ----- */
+const REF=`<div class="modal" id="refm"><div class="mbox wide"><div class="mh"><h3>Grade 4 Mathematics Reference Sheet</h3><button class="ghost" data-act="closeref">Close ✕</button></div>
+<div class="refgrid"><div><h4>Customary</h4><p>1 foot = 12 inches<br>1 yard = 3 feet<br>1 mile = 5,280 feet<br>1 mile = 1,760 yards<br>1 pound = 16 ounces<br>1 ton = 2,000 pounds<br>1 cup = 8 fluid ounces<br>1 pint = 2 cups<br>1 quart = 2 pints<br>1 gallon = 4 quarts</p></div>
+<div><h4>Metric</h4><p>1 centimeter = 10 millimeters<br>1 meter = 100 centimeters<br>1 meter = 1,000 millimeters<br>1 kilometer = 1,000 meters<br>1 gram = 1,000 milligrams<br>1 kilogram = 1,000 grams<br>1 liter = 1,000 milliliters</p></div>
+<div><h4>Time</h4><p>1 minute = 60 seconds<br>1 hour = 60 minutes<br>1 day = 24 hours<br>1 week = 7 days<br>1 year = 12 months<br>1 year = 365 days</p></div></div></div></div>`;
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.closest('#qcard'))return;const a=b.dataset.act;
+ const T=S.T;
+ switch(a){
+  case 'home':S.view='home';S.T&&saveCurrent();render();break;
+  case 'start':S.T=newTest(b.dataset.mode);S.T.items.push(nextTestItem(S.T));S.paused=false;S.view='test';startTimer();saveCurrent();render();break;
+  case 'resume':S.T=Store.lsGet('lfm_current',null);S.view='test';S.paused=false;startTimer();render();break;
+  case 'discard':Store.lsDel('lfm_current');render();break;
+  case 'next':testNext();break;
+  case 'back':if(T.idx>0){T.visits[T.idx]=(T.visits[T.idx]||0)+1;T.idx--;render();}break;
+  case 'jump':T.idx=+b.dataset.i;S.view='test';render();break;
+  case 'summary':$('#sumdrop').classList.toggle('hidden');break;
+  case 'mark':T.marks[T.idx]=!T.marks[T.idx];render();break;
+  case 'pause':S.paused=true;render();break;
+  case 'unpause':S.paused=false;render();break;
+  case 'zoomin':S.zoom=Math.min(1.5,S.zoom+0.1);render();break;
+  case 'zoomout':S.zoom=Math.max(0.8,S.zoom-0.1);render();break;
+  case 'ref':document.body.insertAdjacentHTML('beforeend',REF);break;
+  case 'closeref':$('#refm')&&$('#refm').remove();break;
+  case 'submitask':$('#confirm').classList.remove('hidden');break;
+  case 'closeconfirm':$('#confirm').classList.add('hidden');break;
+  case 'submit':finalizeTest();break;
+  case 'restab':S.resTab=b.dataset.k;render();break;
+  case 'copysum':{const txt=coachSummary(S.result.rec);try{await navigator.clipboard.writeText(txt);$('#copied').textContent='Copied. Paste it into Claude to get printable practice sheets for these gaps.';}catch(err){$('#copied').innerHTML=`<textarea class="copyta" readonly>${esc(txt)}</textarea><div>Select all and copy.</div>`;}break;}
+  case 'practiceauto':startPractice('auto');break;
+  case 'psetup':S.view='psetup';render();break;
+  case 'pstart':startPractice(b.dataset.k);break;
+  case 'pcheck':practiceCheck();break;
+  case 'pnext':S.P.k++;if(S.P.k>=S.P.n)finishPractice();else{nextPracticeItem();render();}break;
+  case 'psimilar':S.P.k++;nextPracticeItem(S.P.cur);render();break;
+  case 'pend':finishPractice();break;
+  case 'progress':S.view='progress';render();break;
+  case 'exportall':{const txt='LINA_FAST_RESULTS '+JSON.stringify(S.attempts);try{await navigator.clipboard.writeText(txt);$('#expmsg').textContent='Copied. Paste it into Claude.';}catch(err){$('#expmsg').innerHTML=`<textarea class="copyta" readonly>${esc(txt)}</textarea>`;}break;}
+  case 'openlast':{const t=S.attempts.filter(x=>x.kind==='test');S.result={rec:t[t.length-1]};S.resTab='overview';S.view='results';render();break;}
+  case 'openrec':{const r=S.attempts.find(x=>x.id===b.dataset.id);S.result={rec:r};S.resTab='overview';S.view='results';render();break;}
+ }
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='chapter'){S.settings.chapter=+t.value;Store.saveSettings(S.settings);render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#refm'))$('#refm').remove();});
+
+(async function boot(){
+ $('#app').innerHTML='<div class="loading">Loading…</div>';
+ await Store.init();S.settings=await Store.loadSettings();S.attempts=await Store.loadAttempts();S.loading=false;render();
+})();
+
+</script></body></html>
