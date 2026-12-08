@@ -281,6 +281,7 @@ const TAGS={
  'stemleaf-read':['Misread the stem-and-leaf plot','Stem = tens, leaf = ones. 4 | 7 means 47.'],
  'area-compare':['Did not compare all the areas','Find each area, then compare.'],
  'select-all-incomplete':['Did not select every correct answer','"Select ALL" means check every choice.'],
+ 'skipped':['Left blank (skipped)','Always put an answer. Go back to skipped questions before you submit.'],
  'computation':['Computation error','Slow down and check each step.'],
  'concept':['Concept error','Review the idea, then try a similar one.'],
 };
@@ -835,6 +836,7 @@ function gradeEq(p,r){
 function fracVal(r){if(!r)return NaN;const has=x=>x!=null&&String(x).trim()!=='';const w=has(r.w)?parseNum(r.w):0;
  if(!has(r.n)&&!has(r.d))return has(r.w)?w:NaN;const n=parseNum(r.n),d=parseNum(r.d);if(isNaN(w)||isNaN(n)||!d)return NaN;return w+n/d;}
 function grade(it,r){
+ if(!answered(it,r))return {ok:false,skipped:true,tags:['skipped'],parts:it.type==='multi'?it.parts.map(()=>false):undefined};
  switch(it.type){
   case 'mc':{if(r==null)return {ok:false,tags:['concept']};const o=it.options[r];return {ok:!!o.ok,tags:o.ok?[]:[o.tag||'concept']};}
   case 'ms':{const sel=new Set(r||[]);const tags=[];let wrongSel=false,missed=false;it.options.forEach((o,i)=>{if(o.ok&&!sel.has(i))missed=true;if(!o.ok&&sel.has(i)){wrongSel=true;tags.push(o.tag||'concept');}});if(missed){tags.push(it.missTag||'concept');if(!wrongSel)tags.push('select-all-incomplete');}return {ok:!missed&&!wrongSel,tags:[...new Set(tags)]};}
@@ -883,7 +885,7 @@ function newTest(mode){
 }
 function nextTestItem(T){
  const cat=T.seq[T.items.length];
- const est=estimate(T.items.map((it,i)=>({item:it,ok:grade(it,T.resp[i]).ok})));
+ const est=estimate(T.items.map((it,i)=>({item:it,r:T.resp[i]})).filter(x=>answered(x.item,x.r)).map(x=>({item:x.item,ok:grade(x.item,x.r).ok})));
  let L=est.theta<-0.45?1:est.theta>0.45?3:2;if(T.items.length<3)L=2;else if(Math.random()<0.25)L=Math.max(1,Math.min(3,L+(Math.random()<.5?-1:1)));
  const bms=Object.keys(BM).filter(b=>BM[b].c===cat);const minUse=Math.min(...bms.map(b=>T.bmUse[b]||0));
  for(const bm of shuf(bms.filter(b=>(T.bmUse[b]||0)===minUse))){
@@ -989,22 +991,23 @@ function testView(){
   <div class="tr"><button data-act="ref">Reference Sheet</button><button data-act="zoomout" aria-label="Zoom out">A−</button><button data-act="zoomin" aria-label="Zoom in">A+</button><button data-act="mark" class="${T.marks[T.idx]?'on':''}">${T.marks[T.idx]?'Unmark':'Mark for Review'}</button><button data-act="pause">Pause</button></div></div>
  <div id="sumdrop" class="sumdrop hidden">${T.items.map((x,i)=>`<button data-act="jump" data-i="${i}" class="${i===T.idx?'cur':''}">${i+1}${T.marks[i]?' ⚑':''}${answered(x,T.resp[i])?'':' (blank)'}</button>`).join('')}</div>
  <div class="tbody"><div class="qnum">${T.idx+1}</div><div class="qcard" id="qcard"></div></div>
- <div class="tfoot"><button data-act="back" ${T.idx===0?'disabled':''}>◀ Back</button><div class="prog"><div style="width:${Math.round(100*T.items.length/T.n)}%"></div></div><button id="nextbtn" data-act="next" class="primary" ${answered(it,T.resp[T.idx])?'':'disabled'}>${last?'Review & Submit':'Next ▶'}</button></div>
+ <div class="tfoot"><button data-act="back" ${T.idx===0?'disabled':''}>◀ Back</button><div class="prog"><div style="width:${Math.round(100*T.items.length/T.n)}%"></div></div><button id="nextbtn" data-act="next" class="primary">${nextLabel(it,T.resp[T.idx],last)}</button></div>
  ${S.paused?`<div class="pause"><div><h2>Paused</h2><p>The question is hidden while paused.</p><button class="primary" data-act="unpause">Resume</button></div></div>`:''}
  </div>`;
  const firstAns=answered(it,T.resp[T.idx]);
- mountItem($('#qcard'),it,()=>T.resp[T.idx],r=>{if(T.visits[T.idx]>0&&answered(it,T.resp[T.idx]))T.changed[T.idx]=true;T.resp[T.idx]=r;},()=>{const b=$('#nextbtn');if(b)b.disabled=!answered(it,T.resp[T.idx]);});
+ mountItem($('#qcard'),it,()=>T.resp[T.idx],r=>{if(T.visits[T.idx]>0&&answered(it,T.resp[T.idx]))T.changed[T.idx]=true;T.resp[T.idx]=r;},()=>{const b=$('#nextbtn');if(b)b.textContent=nextLabel(it,T.resp[T.idx],last);});
 }
+function nextLabel(it,r,last){return last?'Review & Submit':answered(it,r)?'Next ▶':'Skip ▶';}
 function testNext(){const T=S.T;T.visits[T.idx]=(T.visits[T.idx]||0)+1;
  if(T.idx===T.n-1){S.view='review';saveCurrent();return render();}
  if(T.idx===T.items.length-1){const it=nextTestItem(T);T.items.push(it);}
  T.idx++;saveCurrent();render();}
 function reviewView(){const T=S.T;const nAns=T.items.filter((it,i)=>answered(it,T.resp[i])).length;const nMark=T.marks.filter(Boolean).length;
- return `${header('Review your answers',false)}<main class="narrow"><p>You can go back to any question before you submit. Questions marked for review have a flag.</p>
+ return `${header('Review your answers',false)}<main class="narrow"><p>You can go back to any question before you submit. Questions marked for review have a flag. Blank (skipped) questions are outlined in red.</p>
  <div class="revgrid">${T.items.map((it,i)=>`<button data-act="jump" data-i="${i}" class="rv ${answered(it,T.resp[i])?'':'blank'} ${T.marks[i]?'marked':''}">${i+1}${T.marks[i]?'<span>⚑</span>':''}</button>`).join('')}</div>
  <p class="muted">${nAns} of ${T.n} answered · ${nMark} marked · time used ${fmtClock(T.elapsed)}</p>
  <div class="row"><button class="secondary" data-act="jump" data-i="${T.n-1}">◀ Back to questions</button><button class="primary" data-act="submitask">Submit test</button></div>
- <div id="confirm" class="modal hidden"><div class="mbox"><h3>Submit the test?</h3><p>${nMark?`You still have ${nMark} question${nMark>1?'s':''} marked for review. `:''}After you submit, answers cannot be changed.</p><div class="row"><button class="secondary" data-act="closeconfirm">Go back</button><button class="primary" data-act="submit">Yes, submit</button></div></div></div></main>`;}
+ <div id="confirm" class="modal hidden"><div class="mbox"><h3>Submit the test?</h3><p>${T.n-nAns?`<b>${T.n-nAns} question${T.n-nAns>1?'s are':' is'} still blank.</b> Blank questions are marked wrong. `:''}${nMark?`You still have ${nMark} question${nMark>1?'s':''} marked for review. `:''}After you submit, answers cannot be changed.</p><div class="row"><button class="secondary" data-act="closeconfirm">Go back</button><button class="primary" data-act="submit">Yes, submit</button></div></div></div></main>`;}
 
 async function finalizeTest(){
  const T=S.T;clearInterval(timerH);
@@ -1027,7 +1030,7 @@ function analyze(rec){
  const fm={};rows.forEach(r=>{fm[r.type]=fm[r.type]||{c:0,n:0};fm[r.type].n++;if(r.ok)fm[r.type].c++;});
  const bmRows={};rows.forEach(r=>{(bmRows[r.bm]=bmRows[r.bm]||[]).push(r);});
  const missed=Object.entries(bmRows).filter(([b,rs])=>rs.some(r=>!r.ok)).map(([b,rs])=>({bm:b,rs,taught:taught(b)}));
- const rushed=rows.filter(r=>!r.ok&&r.secs<20).length;const slow=rows.filter(r=>r.secs>240).length;
+ const rushed=rows.filter(r=>!r.ok&&r.secs<20&&!r.tags.includes('skipped')).length;const slow=rows.filter(r=>r.secs>240).length;
  const changedWrong=rows.filter(r=>r.changed&&!r.ok).length;
  return {tags,fm,bmRows,missed,rushed,slow,changedWrong};
 }
