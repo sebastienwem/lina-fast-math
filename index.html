@@ -826,8 +826,8 @@ const S={view:'home',settings:{chapter:6},attempts:[],T:null,P:null,result:null,
 const taught=bm=>BM[bm].ch<=S.settings.chapter;
 
 /* ---------- scoring helpers ---------- */
-function parseNum(s){if(s==null)return NaN;s=String(s).replace(/[$,\s]/g,'');if(!/^-?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s);}
-function normTime(s){const m=String(s||'').match(/^\s*(\d{1,2})\s*:\s*(\d{2})/);return m?`${+m[1]}:${m[2]}`:null;}
+function parseNum(s){if(s==null)return NaN;s=String(s).replace(/[$,\s°]/g,'').replace(/[a-z]+\.?$/i,'').replace(/\.$/,'');if(!/^-?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s);} // tolerates "45°", "12.", "5 km", "$3.50"
+function normTime(s){const m=String(s||'').match(/^\s*(\d{1,2})\s*[:.]\s*(\d{2})/);return m?`${+m[1]}:${m[2]}`:null;}
 function gradeEq(p,r){
  if(p.kind==='time'){const t=normTime(r);if(t===p.ans)return {ok:true,tags:[]};const tr=(p.traps||[]).find(x=>x[0]===t);return {ok:false,tags:[tr?tr[1]:(t?'computation':'time-base-100')]};}
  const v=parseNum(r);if(Math.abs(v-p.ans)<1e-6)return {ok:true,tags:[]};const tr=(p.traps||[]).find(x=>Math.abs(x[0]-v)<1e-6);return {ok:false,tags:[tr?tr[1]:'computation']};
@@ -909,14 +909,23 @@ function renderItem(it,r,o={}){
 }
 function mountItem(el,it,get,set,onChange,o={}){
  el.innerHTML=renderItem(it,get(),o);if(o.locked)return;
- let lastInput=el.querySelector('input');
- el.onfocusin=e=>{if(e.target.tagName==='INPUT')lastInput=e.target;};
+ // Track which box the on-screen keypad types into. (There is no el.onfocusin property, so use a real listener, added once per element.)
+ el._kpTarget=el.querySelector('input');
+ if(!el._kpBound){el._kpBound=true;
+  el.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')el._kpTarget=e.target;});
+  // Keep focus (and the cursor) in the answer box when a keypad key is pressed.
+  el.addEventListener('mousedown',e=>{if(e.target.closest('.kp'))e.preventDefault();});
+ }
  const rerender=()=>{mountItem(el,it,get,set,onChange,o);onChange();};
  el.onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
   if(a==='mc'){set(i);rerender();}
   else if(a==='ms'){const s=new Set(get()||[]);s.has(i)?s.delete(i):s.add(i);set([...s].sort((x,y)=>x-y));rerender();}
   else if(a==='match'){const r=(get()||[]).slice();r[i]=+b.dataset.j;set(r);rerender();}
-  else if(a==='key'){if(!lastInput)return;const k=b.dataset.k;if(k==='BK')lastInput.value=lastInput.value.slice(0,-1);else lastInput.value+=k;lastInput.dispatchEvent(new Event('input',{bubbles:true}));lastInput.focus();}
+  else if(a==='key'){const t=el._kpTarget;if(!t||!t.isConnected||t.disabled)return;const k=b.dataset.k,v=t.value;
+   let s=v.length,en=v.length;try{if(document.activeElement===t&&t.selectionStart!=null){s=t.selectionStart;en=t.selectionEnd;}}catch(_){}
+   if(k==='BK'){if(s===en&&s>0)s--;t.value=v.slice(0,s)+v.slice(en);}else{t.value=v.slice(0,s)+k+v.slice(en);s++;}
+   t.dispatchEvent(new Event('input',{bubbles:true}));
+   const pos=Math.min(s,t.value.length);t.focus({preventScroll:true});try{t.setSelectionRange(pos,pos);}catch(_){}}
  };
  el.oninput=e=>{const t=e.target,a=t.dataset.act;if(!a)return;
   if(a==='eq')set(t.value);
